@@ -1,2314 +1,1149 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e293b" />
-  <title>PT. Sarana Papan Mulia Tambang (PT. SPMT) — Suplai Material Tambang Resmi &amp; Konstruksi</title>
-  <meta name="description" content="Website resmi PT. Sarana Papan Mulia Tambang (PT. SPMT). Suplai material batu andesit, batu split, basecourse, abu batu, dan pasir langsung dari tambang resmi IUP OP di Bojonegara, Serang, Banten." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PT. Sarana Papan Mulia Tambang (PT. SPMT) — Suplai Material Batu Andesit, Batu Split, Pasir Cuci, Basecourse & Abu Batu langsung dari tambang resmi IUP OP Bojonegara, Kab. Serang, Banten." />
+  <title>PT. Sarana Papan Mulia Tambang | Suplai Material Batu Andesit &amp; Pasir Resmi</title>
 
-  <!-- Font Korporat Modern dengan fallback sistem instan -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet CSS untuk Peta Interaktif -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#1e293b',
+            miningGold: '#d97706',
+            miningGoldHover: '#b45309',
+            steelGray: '#475569',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Leaflet.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <style>
-    :root {
-      --slate-dark: #1e293b;
-      --slate-deeper: #0f172a;
-      --gold: #d97706;
-      --gold-dark: #b45309;
-      --gold-soft: #fef3c7;
-      --steel: #475569;
-      --steel-light: #64748b;
-      --border: #e2e8f0;
-      --bg-soft: #f8fafc;
-      --white: #ffffff;
-      --wa-green: #16a34a;
-      --wa-green-dark: #15803d;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
-      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
     body {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--slate-dark);
-      background-color: var(--white);
-      line-height: 1.6;
-      overflow-x: clip;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
+    .hero-pattern {
+      background-color: #1e293b;
+      background-image:
+        radial-gradient(at 85% 15%, rgba(217, 119, 6, 0.16) 0px, transparent 50%),
+        radial-gradient(at 10% 90%, rgba(71, 85, 105, 0.35) 0px, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Top Legalitas Bar */
-    .top-bar {
-      background-color: var(--slate-deeper);
-      color: #cbd5e1;
-      font-size: 12.5px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .top-bar-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .top-bar strong {
-      color: #fbbf24;
-      font-weight: 600;
-    }
-
-    /* Header & Navbar */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: rgba(255, 255, 255, 0.96);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    .nav-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 74px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--slate-dark) 0%, var(--slate-deeper) 100%);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-text-main {
-      display: block;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--slate-dark);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .brand-text-sub {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--steel);
-      margin-top: 2px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--steel);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    /* Memastikan kontrol peta Leaflet tidak menimpa header fixed */
+    .leaflet-container {
+      z-index: 10 !important;
       font-family: inherit;
-      font-weight: 700;
-      font-size: 14.5px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      text-align: center;
-      line-height: 1.25;
-      -webkit-appearance: none;
     }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-gold {
-      background-color: var(--gold);
-      color: var(--white);
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
-    }
-
-    .btn-gold:hover {
-      background-color: var(--gold-dark);
-    }
-
-    .btn-wa {
-      background-color: var(--wa-green);
-      color: var(--white);
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
-    }
-
-    .btn-wa:hover {
-      background-color: var(--wa-green-dark);
-    }
-
-    .btn-outline-light {
-      background-color: rgba(255, 255, 255, 0.08);
-      color: var(--white);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .btn-outline-light:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-      border-color: var(--white);
-    }
-
-    .btn-slate {
-      background-color: var(--slate-dark);
-      color: var(--white);
-    }
-
-    .btn-slate:hover {
-      background-color: var(--slate-deeper);
-    }
-
-    .btn-sm {
-      padding: 9px 14px;
-      font-size: 13px;
-      border-radius: 8px;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      cursor: pointer;
-      color: var(--slate-dark);
-    }
-
-    .mobile-drawer {
-      display: none;
-      padding: 12px 20px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--white);
-    }
-
-    .mobile-drawer.open {
-      display: block;
-    }
-
-    .mobile-drawer a {
-      display: block;
-      padding: 10px 0;
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--slate-dark);
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      background: radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.16) 0%, transparent 45%),
-                  linear-gradient(135deg, var(--slate-deeper) 0%, var(--slate-dark) 60%, #263549 100%);
-      color: var(--white);
-      padding: 64px 0 72px;
-      overflow: hidden;
-    }
-
-    .hero-grid-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.06;
-      background-image: linear-gradient(to right, #ffffff 1px, transparent 1px),
-                        linear-gradient(to bottom, #ffffff 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-    }
-
-    .hero-layout {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(217, 119, 6, 0.16);
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      color: #fbbf24;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(27px, 4vw, 42px);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      color: var(--white);
-    }
-
-    .hero-sub {
-      margin: 0 0 26px;
-      font-size: clamp(15px, 1.8vw, 17.5px);
-      color: #cbd5e1;
-      max-width: 650px;
-      line-height: 1.65;
-    }
-
-    .hero-pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .pillar-item {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pillar-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: rgba(217, 119, 6, 0.2);
-      color: #fbbf24;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .pillar-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.3;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .hero-cta-group .btn {
-      padding: 15px 24px;
-      font-size: 15px;
-    }
-
-    .hero-summary-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 4px solid var(--gold);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .hero-summary-title {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #fbbf24;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero-stat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .hero-stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .hero-stat-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .hero-stat-label {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    .hero-stat-val {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--white);
-      text-align: right;
-    }
-
-    /* Section Commons */
-    .section {
-      padding: 72px 0;
-    }
-
-    .section-soft {
-      background-color: var(--bg-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      max-width: 780px;
-      margin: 0 auto 42px;
-      text-align: center;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      background: var(--gold-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      margin: 0 0 12px;
-      font-size: clamp(24px, 3.2vw, 34px);
-      font-weight: 800;
-      color: var(--slate-dark);
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .section-desc {
-      margin: 0;
-      font-size: 15.5px;
-      color: var(--steel);
-    }
-
-    /* Profil & Legalitas */
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .profile-story {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .profile-story h3 {
-      margin: 0 0 12px;
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--slate-dark);
-    }
-
-    .profile-story p {
-      margin: 0 0 16px;
-      color: var(--steel);
-      font-size: 15px;
-    }
-
-    .capability-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .cap-chip {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--slate-dark);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-    }
-
-    .legal-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--gold);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .legal-card-header {
-      background: var(--slate-dark);
-      color: var(--white);
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .legal-card-header h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .legal-verified-tag {
-      background: rgba(217, 119, 6, 0.22);
-      border: 1px solid var(--gold);
-      color: #fbbf24;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .legal-list {
-      padding: 8px 24px 20px;
-    }
-
-    .legal-row {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 14px;
-    }
-
-    .legal-row:last-child {
-      border-bottom: none;
-    }
-
-    .legal-label {
-      font-weight: 700;
-      color: var(--steel);
-    }
-
-    .legal-value {
-      font-weight: 600;
-      color: var(--slate-dark);
-      word-break: break-word;
-    }
-
-    /* Trusted By */
-    .trusted-box {
-      margin-top: 42px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .trusted-heading {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--steel);
-      margin: 0 0 18px;
-    }
-
-    .trusted-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .client-badge {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 10px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--slate-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-    }
-
-    /* Katalog Produk (Static HTML Cards) */
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .product-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
-    }
-
-    .product-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .product-icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--slate-dark);
-      color: #fbbf24;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .product-spec-tag {
-      background: var(--gold-soft);
-      color: var(--gold-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .product-name {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--slate-dark);
-      line-height: 1.3;
-    }
-
-    .product-desc {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: var(--steel);
-      line-height: 1.6;
-    }
-
-    .product-price-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .price-caption {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--steel);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .price-amount {
-      display: block;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--slate-dark);
-      margin-top: 2px;
-    }
-
-    .price-unit {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--steel);
-    }
-
-    /* Kalkulator & Peta */
-    .calc-shell {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-    }
-
-    .calc-controls {
-      padding: 28px;
-      border-right: 1px solid var(--border);
-      background: var(--white);
-    }
-
-    .calc-map-panel {
-      padding: 24px;
-      background: var(--bg-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--slate-dark);
-      margin-bottom: 7px;
-    }
-
-    .form-hint {
-      font-size: 12px;
-      color: var(--steel-light);
-      margin-top: 5px;
-      display: block;
-    }
-
-    /* Font-size >= 16px mencegah auto-zoom di iPhone Safari */
-    .form-control {
-      width: 100%;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--slate-dark);
-      background-color: var(--white);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 11px 13px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
-    }
-
-    .armada-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .armada-radio-card {
-      position: relative;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: var(--white);
-    }
-
-    .armada-radio-card input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .armada-radio-card.active {
-      border-color: var(--gold);
-      background: #fffbeb;
-      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
-    }
-
-    .armada-title {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--slate-dark);
-    }
-
-    .armada-meta {
-      display: block;
-      font-size: 12px;
-      color: var(--steel);
-      margin-top: 2px;
-    }
-
-    .armada-rate {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-dark);
-      background: var(--gold-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .search-results {
-      margin-top: 8px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--white);
-      max-height: 190px;
-      overflow-y: auto;
-      display: none;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .search-results.visible {
-      display: block;
-    }
-
-    .search-result-item {
-      padding: 10px 12px;
-      font-size: 13.5px;
-      color: var(--slate-dark);
-      border-bottom: 1px solid #f1f5f9;
-      cursor: pointer;
-    }
-
-    .search-result-item:last-child {
-      border-bottom: none;
-    }
-
-    .search-result-item:hover {
-      background: #fffbeb;
-    }
-
-    .quick-area-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .area-chip {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: var(--bg-soft);
-      color: var(--slate-dark);
-      cursor: pointer;
-    }
-
-    .area-chip:hover {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    #map {
-      width: 100%;
-      height: 330px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      z-index: 1;
-      background: #e2e8f0;
-    }
-
-    .map-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--steel);
-    }
-
-    .route-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: var(--slate-dark);
-      font-size: 12px;
-    }
-
-    .estimate-card {
-      background: var(--slate-dark);
-      color: var(--white);
-      border-radius: 14px;
-      padding: 20px;
-      border-top: 4px solid var(--gold);
-    }
-
-    .estimate-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 7px 0;
-      font-size: 13.5px;
-      color: #cbd5e1;
-    }
-
-    .estimate-row strong {
-      color: var(--white);
-      text-align: right;
-    }
-
-    .estimate-divider {
-      border: 0;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
-      margin: 10px 0;
-    }
-
-    .estimate-total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .estimate-total-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #fbbf24;
-    }
-
-    .estimate-total-value {
-      font-size: clamp(22px, 2.5vw, 28px);
-      font-weight: 800;
-      color: var(--white);
-      text-align: right;
-    }
-
-    .estimate-per-m3 {
-      font-size: 12px;
-      color: #94a3b8;
-      text-align: right;
-      margin-top: 3px;
-    }
-
-    /* Alur Pemesanan Halal */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 36px;
-    }
-
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-    }
-
-    .step-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--slate-dark);
-      color: #fbbf24;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      border: 2px solid var(--gold);
-    }
-
-    .step-card h3 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--slate-dark);
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--steel);
-      line-height: 1.6;
-    }
-
-    .wa-banner {
-      background: linear-gradient(135deg, var(--slate-dark) 0%, var(--slate-deeper) 100%);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      box-shadow: var(--shadow-md);
-    }
-
-    .wa-banner h3 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .wa-banner p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 14.5px;
-      max-width: 620px;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--slate-deeper);
-      color: #cbd5e1;
-      padding: 50px 0 28px;
-      font-size: 14px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 32px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .footer-title {
-      color: var(--white);
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 12px;
-    }
-
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .footer-links li {
-      margin-bottom: 8px;
-    }
-
-    .footer-links a:hover {
-      color: #fbbf24;
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: #94a3b8;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .hero-layout,
-      .profile-grid,
-      .calc-shell {
-        grid-template-columns: 1fr;
-      }
-
-      .calc-controls {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .catalog-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .trusted-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .top-bar {
-        display: none;
-      }
-
-      .nav-links,
-      .nav-actions .btn-desktop {
-        display: none;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .hero {
-        padding: 40px 0 48px;
-      }
-
-      .hero-pillars {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-cta-group .btn {
-        width: 100%;
-      }
-
-      .section {
-        padding: 52px 0;
-      }
-
-      .legal-row {
-        grid-template-columns: 1fr;
-        gap: 3px;
-      }
-
-      .catalog-grid,
-      .steps-grid,
-      .armada-options,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .trusted-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .calc-controls,
-      .calc-map-panel {
-        padding: 18px;
-      }
-
-      #map {
-        height: 290px;
-      }
-
-      .wa-banner {
-        padding: 24px 20px;
-      }
-
-      .wa-banner .btn {
-        width: 100%;
-      }
+    .leaflet-top, .leaflet-bottom {
+      z-index: 20 !important;
     }
   </style>
 </head>
-<body>
+<body class="antialiased overflow-x-hidden bg-white text-[#1e293b]">
 
-  <!-- Top Legalitas Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div>Website Resmi <strong>PT. Sarana Papan Mulia Tambang (PT. SPMT)</strong> — Bojonegara, Kab. Serang, Banten</div>
-      <div>IUP Operasi Produksi Resmi: <strong>570/08/IUP.OP-DPMPTSP/VI/2019</strong></div>
-    </div>
-  </div>
+  <!-- ==================== 1. HEADER & NAVIGASI ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-[1100] bg-[#1e293b]/95 backdrop-blur-md border-b border-[#475569]/40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-2.5 md:py-3">
+        <!-- Logo & Identitas Perusahaan -->
+        <a href="#beranda" class="flex items-center gap-3 min-w-0">
+          <img src="logo.png" alt="Logo PT. Sarana Papan Mulia Tambang" class="h-14 w-auto object-contain rounded bg-white p-1 shrink-0" />
+          <div class="min-w-0">
+            <span class="block text-white font-extrabold text-sm sm:text-base lg:text-lg leading-tight tracking-tight truncate">
+              PT. Sarana Papan Mulia Tambang
+            </span>
+            <span class="block text-[#d97706] font-semibold text-[11px] sm:text-xs tracking-wide uppercase truncate">
+              Mining, Heavy Equipment &amp; Construction
+            </span>
+          </div>
+        </a>
 
-  <!-- Header & Navigasi -->
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="#beranda" class="brand" aria-label="PT. Sarana Papan Mulia Tambang Beranda">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 20h18L14 6l-3.5 6L8 8 3 20z" />
+        <!-- Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
+          <a href="#profil" class="hover:text-[#d97706] transition-colors">Profil &amp; Legalitas</a>
+          <a href="#katalog" class="hover:text-[#d97706] transition-colors">Katalog Material</a>
+          <a href="#kalkulator" class="hover:text-[#d97706] transition-colors">Kalkulator &amp; Peta</a>
+          <a href="#alur-pesan" class="hover:text-[#d97706] transition-colors">Cara Pesan</a>
+          <a href="#kalkulator" class="inline-flex items-center gap-2 bg-[#d97706] hover:bg-[#b45309] text-white px-4 py-2.5 rounded-lg font-bold shadow transition-all">
+            Hitung Estimasi
+          </a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-white bg-[#475569]/40 hover:bg-[#475569]/70 border border-[#475569]/50 focus:outline-none">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-        </div>
-        <div>
-          <span class="brand-text-main">PT. Sarana Papan Mulia Tambang</span>
-          <span class="brand-text-sub">Mining, Heavy Equipment &amp; Construction</span>
-        </div>
-      </a>
-
-      <nav aria-label="Navigasi Utama">
-        <ul class="nav-links">
-          <li><a href="#profil">Profil &amp; Legalitas</a></li>
-          <li><a href="#katalog">Katalog Material</a></li>
-          <li><a href="#kalkulator">Kalkulator Harga</a></li>
-          <li><a href="#alur-pesan">Cara Pesan</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="#kalkulator" class="btn btn-gold btn-sm btn-desktop">Hitung Estimasi</a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu Navigasi" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-    </div>
 
-    <!-- Drawer Navigasi Mobile -->
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#profil" onclick="closeMobileMenu()">Profil &amp; Legalitas</a>
-      <a href="#katalog" onclick="closeMobileMenu()">Katalog Material Tambang</a>
-      <a href="#kalkulator" onclick="closeMobileMenu()">Kalkulator Estimasi &amp; Peta</a>
-      <a href="#alur-pesan" onclick="closeMobileMenu()">Alur Pemesanan Amanah</a>
-      <div style="margin-top: 12px;">
-        <a href="#kalkulator" onclick="closeMobileMenu()" class="btn btn-gold" style="width: 100%; border-bottom: none;">Hitung Estimasi Harga</a>
+      <!-- Dropdown Menu Mobile -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#475569]/40 space-y-2">
+        <a href="#profil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Profil &amp; Legalitas Resmi</a>
+        <a href="#katalog" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Katalog Produk Material</a>
+        <a href="#kalkulator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Kalkulator Estimasi &amp; Peta</a>
+        <a href="#alur-pesan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Alur Pemesanan Amanah</a>
+        <a href="https://wa.me/6281314977473?text=Halo%20Kantor%20Pemasaran%20PT.%20Sarana%20Papan%20Mulia%20Tambang%2C%20saya%20ingin%20konsultasi%20pengadaan%20material." target="_blank" rel="noopener noreferrer" class="block text-center bg-[#d97706] hover:bg-[#b45309] text-white px-4 py-3 rounded-lg font-bold text-sm">
+          Hubungi Kantor Pemasaran
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- 1. HERO SECTION -->
-    <section id="beranda" class="hero">
-      <div class="hero-grid-pattern" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div>
-          <div class="hero-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="hero-pattern pt-32 md:pt-36 pb-16 md:pb-24 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d97706]/20 border border-[#d97706]/40 text-[#fbbf24] text-xs sm:text-sm font-bold mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#d97706] animate-pulse"></span>
+          Tambang Resmi IUP OP Bojonegara — Kab. Serang, Banten
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white mb-5">
+          Suplai Material Batu Andesit &amp; Pasir Langsung dari Tambang Resmi — <span class="text-[#d97706]">Takaran Penuh, Legalitas Terjamin</span>
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl">
+          Mitra pengadaan material konstruksi dan infrastruktur terpercaya untuk proyek industri, jalan raya, dan bangunan area Cilegon, Serang, Bojonegara, dan Banten.
+        </p>
+
+        <!-- 3 Keunggulan Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-9">
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-lg bg-[#d97706]/20 text-[#d97706] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-white">Izin Tambang Resmi (IUP OP)</p>
+              <p class="text-xs text-slate-300">Dokumen legal &amp; faktur jelas</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-lg bg-[#d97706]/20 text-[#d97706] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-white">Kubikasi Jujur &amp; Terukur</p>
+              <p class="text-xs text-slate-300">Indeks bak penuh sesuai ritase</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-lg bg-[#d97706]/20 text-[#d97706] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-white">Transaksi Transparan &amp; Amanah</p>
+              <p class="text-xs text-slate-300">Foto muatan &amp; surat jalan resmi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Utama -->
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="#kalkulator" class="inline-flex items-center justify-center gap-2.5 bg-[#d97706] hover:bg-[#b45309] text-white font-bold px-6 py-4 rounded-xl shadow-lg shadow-[#d97706]/25 transition-all text-center text-sm sm:text-base">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
-            <span>PT. SPMT • Tambang Resmi IUP OP Banten</span>
-          </div>
+            Hitung Estimasi Harga &amp; Jarak
+          </a>
+          <a href="https://wa.me/6281314977473?text=Halo%20Kantor%20Pemasaran%20PT.%20Sarana%20Papan%20Mulia%20Tambang%2C%20saya%20ingin%20menanyakan%20ketersediaan%20dan%20penawaran%20material%20tambang." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-6 py-4 rounded-xl transition-all text-center text-sm sm:text-base">
+            <svg class="w-5 h-5 shrink-0 text-[#d97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            Hubungi Kantor Pemasaran
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <h1>Suplai Material Batu Andesit &amp; Pasir Langsung dari Tambang Resmi — Takaran Penuh, Legalitas Terjamin</h1>
+  <!-- ==================== 2. PROFIL & LEGALITAS PERUSAHAAN ==================== -->
+  <section id="profil" class="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#d97706] mb-2">Tentang Kami &amp; Legalitas</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1e293b] leading-tight">
+          Profil &amp; Legalitas Resmi PT. Sarana Papan Mulia Tambang
+        </h2>
+      </div>
 
-          <p class="hero-sub">
-            Mitra pengadaan material konstruksi dan infrastruktur terpercaya untuk proyek industri, jalan raya, dan bangunan area Cilegon, Serang, Bojonegara, dan Banten.
+      <!-- Foto Operasional Mesin Crusher -->
+      <img src="crusher.jpg" alt="Mesin Crusher PT. Sarana Papan Mulia Tambang" class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg mb-6" />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Penjelasan Perusahaan -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+          <h3 class="text-xl font-extrabold text-[#1e293b] mb-3">
+            Pengelolaan Kuari &amp; Tambang Milik Sendiri di Bojonegara
+          </h3>
+          <p class="text-[#475569] leading-relaxed mb-4 text-sm sm:text-base">
+            <strong class="text-[#1e293b]">PT. Sarana Papan Mulia Tambang (PT. SPMT)</strong> adalah perusahaan nasional yang bergerak di bidang <strong class="text-[#1e293b]">Pertambangan Batu Andesit, Layanan Alat Berat, dan Konstruksi Bangunan</strong> dengan pengelolaan kuari dan tambang milik sendiri yang berlokasi di Bojonegara, Kabupaten Serang, Banten.
           </p>
-
-          <!-- 3 Keunggulan Utama -->
-          <div class="hero-pillars">
-            <div class="pillar-item">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </div>
-              <div class="pillar-title">Izin Tambang Resmi (IUP OP)</div>
+          <p class="text-[#475569] leading-relaxed text-sm sm:text-base mb-5">
+            Dengan dukungan instalasi mesin pemecah batu (<em class="italic">Crusher Stone Mining</em>), armada alat berat, serta sistem pengawasan timbangan dan kubikasi yang ketat, kami memastikan pasokan material konstruksi yang konsisten, tepat mutu, dan aman secara hukum untuk proyek BUMN, industri berat, maupun kontraktor swasta.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+              <span class="block text-xl sm:text-2xl font-extrabold text-[#d97706]">140.000 m³</span>
+              <span class="text-xs font-semibold text-[#475569]">Kapasitas Produksi / Tahun</span>
             </div>
-            <div class="pillar-item">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                </svg>
-              </div>
-              <div class="pillar-title">Kubikasi Jujur &amp; Terukur</div>
-            </div>
-            <div class="pillar-item">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M20 6L9 17l-5-5"/>
-                </svg>
-              </div>
-              <div class="pillar-title">Transaksi Transparan &amp; Amanah</div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+              <span class="block text-xl sm:text-2xl font-extrabold text-[#1e293b]">100% Resmi</span>
+              <span class="text-xs font-semibold text-[#475569]">IUP OP &amp; Dokumen Lengkap</span>
             </div>
           </div>
+        </div>
 
-          <div class="hero-cta-group">
-            <a href="#kalkulator" class="btn btn-gold">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/>
-              </svg>
-              Hitung Estimasi Harga &amp; Jarak
+        <!-- Kartu Kredibilitas Resmi -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm border-l-4 border-l-[#d97706]">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">Nama Perusahaan</p>
+            <p class="font-extrabold text-[#1e293b] text-base">PT. Sarana Papan Mulia Tambang (PT. SPMT)</p>
+            <p class="text-xs text-[#475569] mt-1">Pertambangan Batu Andesit, Alat Berat &amp; Konstruksi</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm border-l-4 border-l-[#1e293b]">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">Legalitas Tambang</p>
+            <p class="font-extrabold text-[#1e293b] text-sm sm:text-base">IUP Operasi Produksi No. 570/08/IUP.OP-DPMPTSP/VI/2019</p>
+            <p class="text-xs font-semibold text-[#475569] mt-1">Kode WIUP: 22 3604 5 12 2018 217</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm border-l-4 border-l-[#1e293b]">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">NIB &amp; Lingkungan</p>
+            <p class="font-extrabold text-[#1e293b] text-sm sm:text-base">NIB 8120101860772</p>
+            <p class="text-xs text-[#475569] mt-1">Dokumen Lingkungan UKL-UPL / SPPL Resmi</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm border-l-4 border-l-[#d97706]">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">Kapasitas Produksi &amp; Armada</p>
+            <p class="font-extrabold text-[#1e293b] text-sm sm:text-base">140.000 m³ / tahun</p>
+            <p class="text-xs text-[#475569] mt-1">Didukung Excavator PC 200 / PC 75, Wheel Loader, Crusher Stone Mining, &amp; Armada Dump Truck</p>
+          </div>
+
+          <div class="sm:col-span-2 bg-[#1e293b] text-white rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#d97706] mb-1">Lokasi Tambang &amp; Kantor</p>
+              <p class="font-bold text-sm sm:text-base leading-snug">
+                Kawasan Papan Tambang, Jl. Lingkar Gunung Santri – Cirangon, Bojonegara, Kab. Serang, Banten 42454
+              </p>
+            </div>
+            <a href="https://maps.google.com/?q=-5.9750,106.0750" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#d97706] hover:bg-[#b45309] text-white text-xs font-bold px-4 py-2.5 rounded-lg shrink-0 transition-colors">
+              Lihat Lokasi Tambang
             </a>
-            <a href="https://wa.me/6281314977473?text=Halo%20Kantor%20Pemasaran%20PT.%20Sarana%20Papan%20Mulia%20Tambang%2C%20saya%20ingin%20konsultasi%20pengadaan%20material%20konstruksi%20dari%20tambang%20resmi." target="_blank" rel="noopener" class="btn btn-wa" id="heroWaBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-              </svg>
-              Hubungi Kantor Pemasaran
-            </a>
           </div>
         </div>
-
-        <!-- Ringkasan Operasional Tambang (Statis HTML) -->
-        <aside class="hero-summary-card" aria-label="Ringkasan Kapasitas Tambang PT. SPMT">
-          <div class="hero-summary-title">Ringkasan Operasional PT. SPMT</div>
-          <div class="hero-stat-list">
-            <div class="hero-stat-row">
-              <span class="hero-stat-label">Kapasitas Produksi</span>
-              <span class="hero-stat-val">140.000 m³ / Tahun</span>
-            </div>
-            <div class="hero-stat-row">
-              <span class="hero-stat-label">Nomor IUP OP</span>
-              <span class="hero-stat-val">570/08/IUP.OP-DPMPTSP/VI/2019</span>
-            </div>
-            <div class="hero-stat-row">
-              <span class="hero-stat-label">Lokasi Tambang</span>
-              <span class="hero-stat-val">Bojonegara, Kab. Serang</span>
-            </div>
-            <div class="hero-stat-row">
-              <span class="hero-stat-label">Dukungan Armada</span>
-              <span class="hero-stat-val">Colt Diesel 7–10 m³ &amp; Tronton 22–24 m³</span>
-            </div>
-            <div class="hero-stat-row">
-              <span class="hero-stat-label">Jangkauan Utama</span>
-              <span class="hero-stat-val">Cilegon, Serang, Bojonegara &amp; Banten</span>
-            </div>
-          </div>
-        </aside>
       </div>
-    </section>
 
-    <!-- 2. PROFIL & LEGALITAS PERUSAHAAN (STATIS HTML) -->
-    <section id="profil" class="section section-soft">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Profil &amp; Kredibilitas Perusahaan</span>
-          <h2 class="section-title">Profil &amp; Legalitas Resmi PT. Sarana Papan Mulia Tambang</h2>
-          <p class="section-desc">
-            Jaminan kelancaran pasokan material konstruksi untuk proyek industri, jalan raya, kawasan pabrik, dan bangunan komersial dengan legalitas tambang yang sah.
+      <!-- Rekam Jejak Klien & Mitra Proyek (Trusted By) -->
+      <div class="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#d97706]">Trusted By</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#1e293b]">Rekam Jejak Klien &amp; Mitra Proyek</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-[#475569]">Dipercaya proyek industri strategis, pelabuhan, dan infrastruktur nasional</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Krakatau Steel</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Krakatau Posco</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Krakatau International Port</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">PT PP</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">WIKA</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Waskita</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Adhimix Precast Indonesia</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Bumi Karsa</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Gandasari</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 text-center font-bold text-xs sm:text-sm text-[#1e293b] flex items-center justify-center">Sadulur Beton</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. KATALOG PRODUK MATERIAL TAMBANG (STATIS HTML) ==================== -->
+  <section id="katalog" class="py-16 md:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#d97706] mb-2">Katalog Material Tambang</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1e293b]">
+            Daftar Produk &amp; Harga Dasar Loko Tambang Bojonegara
+          </h2>
+          <p class="text-[#475569] mt-2 text-sm sm:text-base max-w-2xl">
+            Material batu andesit dan pasir berkualitas langsung dari unit Crusher &amp; Kuari PT. SPMT. Harga dasar Loko Tambang belum termasuk ongkos angkut armada ke lokasi proyek.
           </p>
         </div>
+        <a href="#kalkulator" class="inline-flex items-center gap-2 text-sm font-bold text-[#d97706] hover:text-[#b45309] shrink-0">
+          Simulasikan Harga Sampai Lokasi &rarr;
+        </a>
+      </div>
 
-        <div class="profile-grid">
-          <div class="profile-story">
-            <h3>Tentang PT. Sarana Papan Mulia Tambang (PT. SPMT)</h3>
-            <p>
-              <strong>PT. Sarana Papan Mulia Tambang (PT. SPMT)</strong> adalah perusahaan yang bergerak di bidang <strong>Pertambangan Batu Andesit, Layanan Alat Berat, dan Konstruksi Bangunan</strong> dengan pengelolaan kuari/tambang milik sendiri di Bojonegara, Kab. Serang, Banten.
+      <!-- Grid Katalog Statis -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Produk 1 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[#1e293b] text-white text-xs font-bold">Pasir Konstruksi</span>
+              <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1e293b] mb-2">Pasir Ayak &amp; Pasir Cuci</h3>
+            <p class="text-sm text-[#475569] leading-relaxed mb-5">
+              Pasir bersih berkualitas untuk cor struktur, pasangan bata, dan plesteran.
             </p>
-            <p>
-              Dengan dukungan unit crusher mandiri, alat berat berkapasitas besar, dan armada dump truck yang terawat, setiap pengiriman material PT. SPMT dilengkapi surat jalan resmi serta pengawasan kubikasi yang jujur dan terukur langsung dari lokasi tambang.
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+              <span class="text-lg font-extrabold text-[#d97706]">Rp 160.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+            </div>
+            <button type="button" onclick="pilihMaterialDariKatalog('Pasir Ayak & Pasir Cuci')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+              Hitung Kirim
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 2 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[#d97706] text-white text-xs font-bold">Beton Struktural</span>
+              <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1e293b] mb-2">Batu Split 1-2 (Crusher Andesit)</h3>
+            <p class="text-sm text-[#475569] leading-relaxed mb-5">
+              Batu pecah mesin andesit ukuran 10–20 mm untuk pengecoran beton struktural &amp; ready mix.
             </p>
-            <div class="capability-chips">
-              <span class="cap-chip">Excavator PC 200 &amp; PC 75</span>
-              <span class="cap-chip">Wheel Loader</span>
-              <span class="cap-chip">Crusher Stone Mining</span>
-              <span class="cap-chip">Armada Dump Truck</span>
-              <span class="cap-chip">Layanan Alat Berat &amp; Konstruksi</span>
-            </div>
           </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+              <span class="text-lg font-extrabold text-[#d97706]">Rp 230.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+            </div>
+            <button type="button" onclick="pilihMaterialDariKatalog('Batu Split 1-2 (Crusher Andesit)')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+              Hitung Kirim
+            </button>
+          </div>
+        </article>
 
-          <!-- Kartu Kredibilitas Resmi -->
-          <div class="legal-card">
-            <div class="legal-card-header">
-              <h3>Kartu Kredibilitas &amp; Legalitas Resmi</h3>
-              <span class="legal-verified-tag">IUP OP Aktif</span>
+        <!-- Produk 3 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[#1e293b] text-white text-xs font-bold">Cor Jalan &amp; Pondasi</span>
+              <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
             </div>
-            <div class="legal-list">
-              <div class="legal-row">
-                <div class="legal-label">Nama Perusahaan</div>
-                <div class="legal-value">PT. Sarana Papan Mulia Tambang (PT. SPMT)</div>
-              </div>
-              <div class="legal-row">
-                <div class="legal-label">Legalitas Tambang</div>
-                <div class="legal-value">IUP Operasi Produksi No. 570/08/IUP.OP-DPMPTSP/VI/2019 (Kode WIUP: 22 3604 5 12 2018 217)</div>
-              </div>
-              <div class="legal-row">
-                <div class="legal-label">NIB &amp; Lingkungan</div>
-                <div class="legal-value">NIB 8120101860772 &amp; Dokumen Lingkungan UKL-UPL/SPPL Resmi</div>
-              </div>
-              <div class="legal-row">
-                <div class="legal-label">Lokasi Tambang &amp; Kantor</div>
-                <div class="legal-value">Kawasan Papan Tambang, Jl. Lingkar Gunung Santri – Cirangon, Bojonegara, Kab. Serang, Banten 42454</div>
-              </div>
-              <div class="legal-row">
-                <div class="legal-label">Kapasitas Produksi &amp; Armada</div>
-                <div class="legal-value">140.000 m³/tahun (Didukung Excavator PC 200/PC 75, Wheel Loader, Crusher Stone Mining, &amp; Armada Dump Truck)</div>
-              </div>
-            </div>
+            <h3 class="text-lg font-extrabold text-[#1e293b] mb-2">Batu Split 2-3 (Crusher Andesit)</h3>
+            <p class="text-sm text-[#475569] leading-relaxed mb-5">
+              Batu pecah mesin ukuran 20–30 mm untuk cor jalan, lantai kerja, dan pondasi.
+            </p>
           </div>
-        </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+              <span class="text-lg font-extrabold text-[#d97706]">Rp 220.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+            </div>
+            <button type="button" onclick="pilihMaterialDariKatalog('Batu Split 2-3 (Crusher Andesit)')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+              Hitung Kirim
+            </button>
+          </div>
+        </article>
 
-        <!-- Rekam Jejak Klien & Mitra Proyek (Trusted By) -->
-        <div class="trusted-box">
-          <h3 class="trusted-heading">Rekam Jejak Klien &amp; Mitra Proyek (Trusted By)</h3>
-          <div class="trusted-grid">
-            <div class="client-badge">Krakatau Steel</div>
-            <div class="client-badge">Krakatau Posco</div>
-            <div class="client-badge">Krakatau International Port</div>
-            <div class="client-badge">PT PP</div>
-            <div class="client-badge">WIKA</div>
-            <div class="client-badge">Waskita</div>
-            <div class="client-badge">Adhimix Precast Indonesia</div>
-            <div class="client-badge">Bumi Karsa</div>
-            <div class="client-badge">Gandasari</div>
-            <div class="client-badge">Sadulur Beton</div>
+        <!-- Produk 4 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[#475569] text-white text-xs font-bold">Aspal &amp; Paving</span>
+              <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1e293b] mb-2">Screening (Abu Kasar)</h3>
+            <p class="text-sm text-[#475569] leading-relaxed mb-5">
+              Material butiran halus-sedang hasil ayakan crusher untuk campuran aspal &amp; paving.
+            </p>
           </div>
-        </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+              <span class="text-lg font-extrabold text-[#d97706]">Rp 190.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+            </div>
+            <button type="button" onclick="pilihMaterialDariKatalog('Screening (Abu Kasar)')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+              Hitung Kirim
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 5 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[#1e293b] text-white text-xs font-bold">Pemadatan Jalan</span>
+              <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1e293b] mb-2">Basecourse (Lapis Pondasi Agregat)</h3>
+            <p class="text-sm text-[#475569] leading-relaxed mb-5">
+              Campuran batu pecah terukur untuk pemadatan badan jalan &amp; kawasan industri.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+              <span class="text-lg font-extrabold text-[#d97706]">Rp 185.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+            </div>
+            <button type="button" onclick="pilihMaterialDariKatalog('Basecourse (Lapis Pondasi Agregat)')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+              Hitung Kirim
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 6 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-[#475569] text-white text-xs font-bold">Precast &amp; Batako</span>
+              <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1e293b] mb-2">Abu Batu</h3>
+            <p class="text-sm text-[#475569] leading-relaxed mb-5">
+              Serbuk halus hasil pemecahan batu andesit untuk bahan baku batako, paving block, dan pengisi rongga.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+              <span class="text-lg font-extrabold text-[#d97706]">Rp 150.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+            </div>
+            <button type="button" onclick="pilihMaterialDariKatalog('Abu Batu')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+              Hitung Kirim
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 7 -->
+        <article class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-[#d97706] transition-all flex flex-col justify-between shadow-sm md:col-span-2 lg:col-span-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="max-w-3xl">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="px-2.5 py-1 rounded-md bg-[#1e293b] text-white text-xs font-bold">Pondasi &amp; Turap</span>
+                <span class="text-xs font-semibold text-[#475569]">Loko Tambang</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#1e293b] mb-1.5">Batu Belah &amp; Batu Bolder</h3>
+              <p class="text-sm text-[#475569] leading-relaxed">
+                Batu andesit gunung ukuran besar untuk pasangan pondasi bangunan, turap, dan saluran irigasi.
+              </p>
+            </div>
+            <div class="flex items-center justify-between lg:justify-end gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-200 shrink-0">
+              <div>
+                <span class="block text-[11px] font-semibold text-[#475569] uppercase">Estimasi Dasar</span>
+                <span class="text-lg font-extrabold text-[#d97706]">Rp 140.000 <span class="text-xs font-semibold text-[#475569]">/ m³</span></span>
+              </div>
+              <button type="button" onclick="pilihMaterialDariKatalog('Batu Belah & Batu Bolder')" class="bg-[#1e293b] hover:bg-[#d97706] text-white text-xs font-bold px-5 py-3 rounded-lg transition-colors">
+                Hitung Kirim
+              </button>
+            </div>
+          </div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. KATALOG PRODUK MATERIAL TAMBANG (TULIS LANGSUNG DI HTML) -->
-    <section id="katalog" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Katalog Material Tambang Resmi</span>
-          <h2 class="section-title">Material Batu Andesit &amp; Pasir Kualitas Konstruksi</h2>
-          <p class="section-desc">
-            Harga dasar Loko Tambang Bojonegara. Gunakan kalkulator peta otomatis di bagian bawah untuk menghitung estimasi ongkos kirim Franco hingga lokasi proyek Anda.
-          </p>
-        </div>
-
-        <div class="catalog-grid">
-          <!-- Produk 1 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3 18h18l-3-9H6l-3 9z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Ayak &amp; Cuci Bersih</span>
-              </div>
-              <h3 class="product-name">Pasir Ayak &amp; Pasir Cuci</h3>
-              <p class="product-desc">Pasir bersih berkualitas untuk cor struktur, pasangan bata, dan plesteran.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 160.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('pasir')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-
-          <!-- Produk 2 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polygon points="12 3 20 9 17 19 7 19 4 9 12 3"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Ukuran 10–20 mm</span>
-              </div>
-              <h3 class="product-name">Batu Split 1-2 (Crusher Andesit)</h3>
-              <p class="product-desc">Batu pecah mesin andesit ukuran 10–20 mm untuk pengecoran beton struktural &amp; ready mix.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 230.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('split12')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-
-          <!-- Produk 3 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polygon points="12 2 21 8 18 20 6 20 3 8 12 2"/><line x1="12" y1="2" x2="12" y2="20"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Ukuran 20–30 mm</span>
-              </div>
-              <h3 class="product-name">Batu Split 2-3 (Crusher Andesit)</h3>
-              <p class="product-desc">Batu pecah mesin ukuran 20–30 mm untuk cor jalan, lantai kerja, dan pondasi.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 220.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('split23')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-
-          <!-- Produk 4 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="8" cy="14" r="3"/><circle cx="16" cy="15" r="2.5"/><circle cx="12" cy="8" r="2.5"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Ayakan Crusher</span>
-              </div>
-              <h3 class="product-name">Screening (Abu Kasar)</h3>
-              <p class="product-desc">Material butiran halus-sedang hasil ayakan crusher untuk campuran aspal &amp; paving.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 190.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('screening')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-
-          <!-- Produk 5 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="13" width="18" height="7" rx="1"/><path d="M5 13l3-6h8l3 6"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Agregat Jalan</span>
-              </div>
-              <h3 class="product-name">Basecourse (Lapis Pondasi Agregat)</h3>
-              <p class="product-desc">Campuran batu pecah terukur untuk pemadatan badan jalan &amp; kawasan industri.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 185.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('basecourse')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-
-          <!-- Produk 6 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 19h16"/><path d="M6 15h12"/><path d="M9 11h6"/><path d="M11 7h2"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Serbuk Halus</span>
-              </div>
-              <h3 class="product-name">Abu Batu</h3>
-              <p class="product-desc">Serbuk halus hasil pemecahan batu andesit untuk bahan baku batako, paving block, dan pengisi rongga.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 150.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('abubatu')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-
-          <!-- Produk 7 -->
-          <article class="product-card">
-            <div>
-              <div class="product-top">
-                <div class="product-icon-box" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 18l4-10 6-2 6 6-2 6H4z"/>
-                  </svg>
-                </div>
-                <span class="product-spec-tag">Andesit Gunung</span>
-              </div>
-              <h3 class="product-name">Batu Belah &amp; Batu Bolder</h3>
-              <p class="product-desc">Batu andesit gunung ukuran besar untuk pasangan pondasi bangunan, turap, dan saluran irigasi.</p>
-            </div>
-            <div>
-              <div class="product-price-box">
-                <span class="price-caption">Estimasi Dasar Loko Tambang</span>
-                <span class="price-amount">Rp 140.000 <span class="price-unit">/ m³</span></span>
-              </div>
-              <button type="button" class="btn btn-slate btn-sm" style="width: 100%;" onclick="pilihMaterialDariKatalog('batubelah')">
-                Hitung Ongkir Material Ini
-              </button>
-            </div>
-          </article>
-        </div>
+  <!-- ==================== 4. KALKULATOR ESTIMASI HARGA & UKUR JARAK PETA OTOMATIS ==================== -->
+  <section id="kalkulator" class="py-16 md:py-20 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#d97706] mb-2">Simulasi Biaya Pengadaan</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1e293b]">
+          Kalkulator Estimasi Harga &amp; Ukur Jarak Peta Otomatis
+        </h2>
+        <p class="text-[#475569] mt-2 text-sm sm:text-base">
+          Pilih material, titik muat tambang, serta tentukan lokasi proyek Anda melalui pencarian alamat, tombol wilayah cepat, atau klik/geser langsung pin merah pada peta.
+        </p>
       </div>
-    </section>
 
-    <!-- 4. KALKULATOR ESTIMASI HARGA & UKUR JARAK PETA OTOMATIS -->
-    <section id="kalkulator" class="section section-soft">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Simulasi Biaya Transparan</span>
-          <h2 class="section-title">Kalkulator Estimasi Harga &amp; Ukur Jarak Peta Otomatis</h2>
-          <p class="section-desc">
-            Tentukan material, titik muat tambang PT. SPMT, armada truk, volume muatan, dan lokasi proyek Anda di peta untuk mendapatkan estimasi jarak rute dan harga Franco (terima di tempat).
-          </p>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Panel Form Pengaturan (Kiri) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <!-- 1. Pilihan Material -->
+          <div>
+            <label for="selectMaterial" class="block text-xs font-extrabold uppercase tracking-wider text-[#1e293b] mb-2">
+              1. Pilih Jenis Material Tambang
+            </label>
+            <select id="selectMaterial" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#1e293b] focus:border-[#d97706] focus:ring-2 focus:ring-[#d97706]/20 focus:outline-none">
+              <option value="Pasir Ayak & Pasir Cuci" data-price="160000">Pasir Ayak &amp; Pasir Cuci — Rp 160.000 / m³</option>
+              <option value="Batu Split 1-2 (Crusher Andesit)" data-price="230000" selected>Batu Split 1-2 (Crusher Andesit) — Rp 230.000 / m³</option>
+              <option value="Batu Split 2-3 (Crusher Andesit)" data-price="220000">Batu Split 2-3 (Crusher Andesit) — Rp 220.000 / m³</option>
+              <option value="Screening (Abu Kasar)" data-price="190000">Screening (Abu Kasar) — Rp 190.000 / m³</option>
+              <option value="Basecourse (Lapis Pondasi Agregat)" data-price="185000">Basecourse (Lapis Pondasi Agregat) — Rp 185.000 / m³</option>
+              <option value="Abu Batu" data-price="150000">Abu Batu — Rp 150.000 / m³</option>
+              <option value="Batu Belah & Batu Bolder" data-price="140000">Batu Belah &amp; Batu Bolder — Rp 140.000 / m³</option>
+            </select>
+          </div>
 
-        <div class="calc-shell">
-          <!-- Panel Input Kalkulator -->
-          <div class="calc-controls">
-            <div class="form-group">
-              <label for="materialSelect" class="form-label">1. Pilih Material Tambang</label>
-              <select id="materialSelect" class="form-control">
-                <option value="pasir" data-price="160000" data-name="Pasir Ayak &amp; Pasir Cuci">Pasir Ayak &amp; Pasir Cuci — Rp 160.000 / m³</option>
-                <option value="split12" data-price="230000" data-name="Batu Split 1-2 (Crusher Andesit)" selected>Batu Split 1-2 (Crusher Andesit) — Rp 230.000 / m³</option>
-                <option value="split23" data-price="220000" data-name="Batu Split 2-3 (Crusher Andesit)">Batu Split 2-3 (Crusher Andesit) — Rp 220.000 / m³</option>
-                <option value="screening" data-price="190000" data-name="Screening (Abu Kasar)">Screening (Abu Kasar) — Rp 190.000 / m³</option>
-                <option value="basecourse" data-price="185000" data-name="Basecourse (Lapis Pondasi Agregat)">Basecourse (Lapis Pondasi Agregat) — Rp 185.000 / m³</option>
-                <option value="abubatu" data-price="150000" data-name="Abu Batu">Abu Batu — Rp 150.000 / m³</option>
-                <option value="batubelah" data-price="140000" data-name="Batu Belah &amp; Batu Bolder">Batu Belah &amp; Batu Bolder — Rp 140.000 / m³</option>
+          <!-- 2. Titik Muat -->
+          <div>
+            <label for="selectOrigin" class="block text-xs font-extrabold uppercase tracking-wider text-[#1e293b] mb-2">
+              2. Titik Muat (Asal Tambang)
+            </label>
+            <select id="selectOrigin" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#1e293b] focus:border-[#d97706] focus:ring-2 focus:ring-[#d97706]/20 focus:outline-none">
+              <option value="-5.9750,106.0750">Tambang PT. Sarana Papan Mulia Tambang – Jl. Lingkar Gunung Santri-Cirangon, Bojonegara</option>
+              <option value="-5.9850,106.0650">Stockpile / Crusher Area Cilegon-Bojonegara</option>
+            </select>
+          </div>
+
+          <!-- 3. Pilihan Armada & Volume Muatan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="selectFleet" class="block text-xs font-extrabold uppercase tracking-wider text-[#1e293b] mb-2">
+                3. Pilihan Armada
+              </label>
+              <select id="selectFleet" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-[#1e293b] focus:border-[#d97706] focus:ring-2 focus:ring-[#d97706]/20 focus:outline-none">
+                <option value="colt" data-rate="12000">Dump Truck Colt Diesel (Rp 12.000 / km)</option>
+                <option value="tronton" data-rate="22000">Dump Truck Tronton (Rp 22.000 / km)</option>
               </select>
             </div>
-
-            <div class="form-group">
-              <label for="originSelect" class="form-label">2. Titik Muat (Asal Tambang)</label>
-              <select id="originSelect" class="form-control">
-                <option value="tambang" data-lat="-5.9750" data-lng="106.0750" data-name="Tambang PT. Sarana Papan Mulia Tambang – Jl. Lingkar Gunung Santri-Cirangon, Bojonegara">
-                  Tambang PT. Sarana Papan Mulia Tambang – Jl. Lingkar Gunung Santri-Cirangon, Bojonegara
-                </option>
-                <option value="stockpile" data-lat="-5.9850" data-lng="106.0650" data-name="Stockpile / Crusher Area Cilegon-Bojonegara">
-                  Stockpile / Crusher Area Cilegon-Bojonegara
-                </option>
+            <div>
+              <label for="selectVolume" class="block text-xs font-extrabold uppercase tracking-wider text-[#1e293b] mb-2">
+                4. Volume / Ritase
+              </label>
+              <select id="selectVolume" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-[#1e293b] focus:border-[#d97706] focus:ring-2 focus:ring-[#d97706]/20 focus:outline-none">
+                <option value="7">7 m³ (Colt Diesel)</option>
+                <option value="8">8 m³ (Colt Diesel)</option>
+                <option value="9">9 m³ (Colt Diesel)</option>
+                <option value="10" selected>10 m³ (Colt Diesel)</option>
               </select>
-            </div>
-
-            <div class="form-group">
-              <span class="form-label">3. Pilihan Armada &amp; Tarif Angkutan</span>
-              <div class="armada-options" id="armadaOptions">
-                <label class="armada-radio-card active" id="cardColt">
-                  <input type="radio" name="armada" value="coltdiesel" data-rate="12000" data-name="Dump Truck Colt Diesel (Bak Indeks 7 – 10 m³)" checked />
-                  <span class="armada-title">Dump Truck Colt Diesel</span>
-                  <span class="armada-meta">Bak Indeks 7 – 10 m³</span>
-                  <span class="armada-rate">Rp 12.000 / km</span>
-                </label>
-
-                <label class="armada-radio-card" id="cardTronton">
-                  <input type="radio" name="armada" value="tronton" data-rate="22000" data-name="Dump Truck Tronton (Bak Indeks 22 – 24 m³)" />
-                  <span class="armada-title">Dump Truck Tronton</span>
-                  <span class="armada-meta">Bak Indeks 22 – 24 m³</span>
-                  <span class="armada-rate">Rp 22.000 / km</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="volumeSelect" class="form-label">4. Pilihan Volume Muatan per Ritase</label>
-              <select id="volumeSelect" class="form-control">
-                <option value="7">7 m³ (Dump Truck Colt Diesel)</option>
-                <option value="8">8 m³ (Dump Truck Colt Diesel)</option>
-                <option value="9">9 m³ (Dump Truck Colt Diesel)</option>
-                <option value="10" selected>10 m³ (Dump Truck Colt Diesel — Indeks Penuh)</option>
-              </select>
-              <span class="form-hint">Pilih 7–10 m³ untuk Colt Diesel atau 22–24 m³ untuk Tronton.</span>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="destSearchInput" class="form-label">5. Titik Bongkar (Lokasi Proyek Pembeli)</label>
-              <div class="search-row">
-                <input type="text" id="destSearchInput" class="form-control" placeholder="Cari alamat atau kecamatan (mis. Cilegon)..." autocomplete="off" />
-                <button type="button" id="searchDestBtn" class="btn btn-gold btn-sm" style="flex-shrink: 0; padding: 0 16px;">Cari</button>
-              </div>
-              <div id="searchResults" class="search-results" aria-live="polite"></div>
-
-              <div class="quick-area-chips" aria-label="Tombol Cepat Area Tujuan">
-                <button type="button" class="area-chip" onclick="setQuickDestination(-6.0174, 106.0538, 'Cilegon, Banten')">Cilegon</button>
-                <button type="button" class="area-chip" onclick="setQuickDestination(-6.1200, 106.1503, 'Kota Serang, Banten')">Kota Serang</button>
-                <button type="button" class="area-chip" onclick="setQuickDestination(-5.9630, 106.0880, 'Bojonegara, Kab. Serang')">Bojonegara</button>
-                <button type="button" class="area-chip" onclick="setQuickDestination(-5.9325, 105.9985, 'Merak, Cilegon')">Merak</button>
-                <button type="button" class="area-chip" onclick="setQuickDestination(-6.0714, 105.9182, 'Anyer, Kab. Serang')">Anyer</button>
-                <button type="button" class="area-chip" onclick="setQuickDestination(-6.1912, 106.3533, 'Cikande, Kab. Serang')">Cikande</button>
-              </div>
-              <span class="form-hint">Anda juga bisa langsung <strong>klik di atas peta</strong> atau <strong>geser pin merah</strong> ke lokasi bongkar.</span>
             </div>
           </div>
 
-          <!-- Panel Peta & Hasil Estimasi -->
-          <div class="calc-map-panel">
-            <div class="map-toolbar">
-              <span class="route-status-pill" id="routeStatusText">Memuat peta &amp; rute jalur...</span>
-              <button type="button" id="locateMeBtn" class="area-chip" style="background: #ffffff;">Gunakan Lokasi Saya (GPS)</button>
+          <!-- 5. Cari Lokasi Titik Bongkar -->
+          <div class="pt-2 border-t border-slate-200">
+            <label for="searchAddress" class="block text-xs font-extrabold uppercase tracking-wider text-[#1e293b] mb-2">
+              5. Lokasi Proyek / Titik Bongkar
+            </label>
+            <div class="flex gap-2">
+              <input id="searchAddress" type="text" placeholder="Ketik kecamatan / area proyek (mis. Cilegon, Kramatwatu)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#1e293b] focus:border-[#d97706] focus:ring-2 focus:ring-[#d97706]/20 focus:outline-none" />
+              <button id="btnSearchAddress" type="button" class="bg-[#1e293b] hover:bg-[#d97706] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 transition-colors">
+                Cari
+              </button>
+            </div>
+            <div id="searchStatus" class="text-xs text-[#475569] mt-1.5 min-h-[1rem]"></div>
+            <div id="searchResults" class="hidden mt-2 max-h-40 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50"></div>
+
+            <!-- Tombol Cepat Lokasi Populer -->
+            <p class="text-[11px] font-bold text-[#475569] uppercase tracking-wider mt-3 mb-2">Pilih Cepat Wilayah Proyek:</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setQuickDestination(-6.0025, 106.0511, 'Kota Cilegon, Banten')" class="quick-loc-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#d97706] hover:text-white text-xs font-bold text-[#1e293b] border border-slate-200 transition-colors">Cilegon</button>
+              <button type="button" onclick="setQuickDestination(-6.1157, 106.1542, 'Kota Serang, Banten')" class="quick-loc-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#d97706] hover:text-white text-xs font-bold text-[#1e293b] border border-slate-200 transition-colors">Kota Serang</button>
+              <button type="button" onclick="setQuickDestination(-5.9610, 106.0910, 'Bojonegara, Kab. Serang')" class="quick-loc-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#d97706] hover:text-white text-xs font-bold text-[#1e293b] border border-slate-200 transition-colors">Bojonegara</button>
+              <button type="button" onclick="setQuickDestination(-5.9325, 105.9990, 'Merak, Cilegon')" class="quick-loc-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#d97706] hover:text-white text-xs font-bold text-[#1e293b] border border-slate-200 transition-colors">Merak</button>
+              <button type="button" onclick="setQuickDestination(-6.0694, 105.9189, 'Anyer, Kab. Serang')" class="quick-loc-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#d97706] hover:text-white text-xs font-bold text-[#1e293b] border border-slate-200 transition-colors">Anyer</button>
+              <button type="button" onclick="setQuickDestination(-6.1856, 106.3519, 'Cikande, Kab. Serang')" class="quick-loc-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#d97706] hover:text-white text-xs font-bold text-[#1e293b] border border-slate-200 transition-colors">Cikande</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peta Interaktif & Panel Ringkasan Hasil (Kanan) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Container Peta -->
+          <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1e293b]">
+                <span class="inline-block w-3 h-3 rounded-full bg-[#1e293b]"></span> Titik Muat
+                <span class="inline-block w-3 h-3 rounded-full bg-[#d97706] ml-2"></span> Titik Bongkar (Klik / Geser Pin)
+              </div>
+              <span id="routeLoadingBadge" class="hidden text-xs font-bold text-[#d97706] animate-pulse">
+                Menghitung rute OSRM...
+              </span>
             </div>
 
-            <div id="map" role="region" aria-label="Peta Rute Pengiriman Material"></div>
+            <div id="map" class="w-full h-72 sm:h-96 rounded-xl border border-slate-200 overflow-hidden"></div>
 
-            <!-- Ringkasan Estimasi Harga Franco -->
-            <div class="estimate-card">
-              <div class="estimate-row">
-                <span>Titik Muat</span>
-                <strong id="resOriginLabel">Tambang PT. SPMT – Bojonegara</strong>
-              </div>
-              <div class="estimate-row">
-                <span>Titik Bongkar</span>
-                <strong id="resDestLabel">Cilegon, Banten</strong>
-              </div>
-              <div class="estimate-row">
-                <span>Jarak Tempuh (km)</span>
-                <strong id="resDistance">0 km</strong>
-              </div>
-              <div class="estimate-row">
-                <span>Estimasi Harga Material (<span id="resVolText">10</span> m³)</span>
-                <strong id="resMaterialCost">Rp 0</strong>
-              </div>
-              <div class="estimate-row">
-                <span>Estimasi Ongkos Armada (<span id="resRateText">Rp 12.000/km</span>)</span>
-                <strong id="resFreightCost">Rp 0</strong>
-              </div>
+            <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 text-xs text-[#475569]">
+              <p>Titik Bongkar Aktif: <strong id="destLabel" class="text-[#1e293b]">Kota Cilegon, Banten</strong></p>
+              <p>Koordinat: <span id="destCoords" class="font-mono text-[#1e293b]">-6.0025, 106.0511</span></p>
+            </div>
+          </div>
 
-              <hr class="estimate-divider" />
-
-              <div class="estimate-total-row">
-                <span class="estimate-total-label">Total Estimasi Harga Franco<br /><small style="font-weight: 500; color: #cbd5e1;">(Terima di Tempat / 1 Ritase)</small></span>
-                <div>
-                  <div class="estimate-total-value" id="resTotalCost">Rp 0</div>
-                  <div class="estimate-per-m3" id="resPerM3Cost">± Rp 0 / m³ Franco</div>
-                </div>
+          <!-- Ringkasan Hasil Perhitungan Otomatis -->
+          <div class="bg-[#1e293b] text-white rounded-2xl p-5 sm:p-6 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#475569]/50 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#d97706]">Hasil Estimasi Otomatis</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white">Rincian Estimasi Harga Franco (Terima di Tempat)</h3>
               </div>
+              <span id="distanceSourceNote" class="text-[11px] bg-[#475569]/60 px-2.5 py-1 rounded-md text-slate-200 font-semibold">
+                Rute Jalan OSRM
+              </span>
+            </div>
 
-              <a href="https://wa.me/6281314977473" id="calcWaBtn" target="_blank" rel="noopener" class="btn btn-wa" style="width: 100%; margin-top: 16px; padding: 14px 18px; font-size: 15px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <span class="block text-xs text-slate-300 mb-1">Jarak Tempuh Rute</span>
+                <span id="outDistance" class="text-xl sm:text-2xl font-extrabold text-white">0 km</span>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <span class="block text-xs text-slate-300 mb-1">Estimasi Harga Material</span>
+                <span id="outMaterialCost" class="text-lg sm:text-xl font-extrabold text-white">Rp 0</span>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <span class="block text-xs text-slate-300 mb-1">Estimasi Ongkos Armada</span>
+                <span id="outFreightCost" class="text-lg sm:text-xl font-extrabold text-white">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="bg-[#d97706]/15 border border-[#d97706]/50 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-[#fbbf24]">Total Estimasi Harga Franco / Ritase</span>
+                <span id="outTotalFranco" class="text-2xl sm:text-3xl font-extrabold text-white">Rp 0</span>
+                <span id="outPerM3" class="block text-xs text-slate-200 mt-1">Estimasi per m³ sampai lokasi: Rp 0 / m³</span>
+              </div>
+              <a id="btnOrderWa" href="https://wa.me/6281314977473" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-5 py-3.5 rounded-xl shadow-lg transition-all text-sm sm:text-base text-center shrink-0">
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.984-9.969-9.984zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.063 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
                 </svg>
                 Kunci Harga &amp; Pesan via WhatsApp
               </a>
             </div>
+
+            <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+              *Catatan: Angka di atas adalah estimasi awal berdasarkan jarak rute jalan dan harga dasar tambang. Harga pasti akan dikonfirmasi langsung oleh tim pemasaran PT. SPMT setelah pengecekan akses jalan lokasi bongkar dan jadwal muat.
+            </p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 5. ALUR PEMESANAN TRANSPARAN (HALAL) & TOMBOL WHATSAPP -->
-    <section id="alur-pesan" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Prosedur Transaksi Amanah</span>
-          <h2 class="section-title">Alur Pemesanan Transparan (Halal)</h2>
-          <p class="section-desc">
-            PT. Sarana Papan Mulia Tambang menjaga kejelasan akad, kesesuaian takaran kubikasi, dan kepastian material sebelum pengiriman dilakukan.
+  <!-- ==================== 5. ALUR PEMESANAN TRANSPARAN (HALAL) & CTA WHATSAPP ==================== -->
+  <section id="alur-pesan" class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#d97706] mb-2">Transaksi Amanah &amp; Jelas</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1e293b]">
+          4 Langkah Alur Pemesanan Transparan (Halal)
+        </h2>
+        <p class="text-[#475569] mt-2 text-sm sm:text-base">
+          Kami menjunjung tinggi kejujuran takaran, kejelasan akad jual beli, dan keterbukaan kondisi material sebelum armada berangkat dari kuari Bojonegara.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <!-- Langkah 1 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+          <div class="w-10 h-10 rounded-xl bg-[#1e293b] text-[#d97706] font-extrabold text-lg flex items-center justify-center mb-4">
+            1
+          </div>
+          <h3 class="font-extrabold text-[#1e293b] text-base mb-2">Simulasi Jarak &amp; Estimasi Harga</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Hitung perkiraan harga material dan ongkos angkutan armada berdasarkan jarak riil lokasi proyek Anda melalui kalkulator website.
           </p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
-            <h3>Simulasi Jarak &amp; Estimasi Harga</h3>
-            <p>Lakukan simulasi jarak rute dan estimasi harga material Franco di website sesuai kebutuhan proyek Anda.</p>
+        <!-- Langkah 2 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+          <div class="w-10 h-10 rounded-xl bg-[#1e293b] text-[#d97706] font-extrabold text-lg flex items-center justify-center mb-4">
+            2
           </div>
-
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3>Konfirmasi Stok &amp; Akses Jalan</h3>
-            <p>Konfirmasi ketersediaan stok, foto/video material terkini, serta pengecekan akses jalan truk via WhatsApp resmi kami.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">03</div>
-            <h3>Kesepakatan Harga &amp; Pembayaran</h3>
-            <p>Penetapan kesepakatan harga pasti (final) dan pembayaran resmi perusahaan dilakukan secara transparan sebelum muat.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">04</div>
-            <h3>Foto Muatan &amp; Surat Jalan Resmi</h3>
-            <p>Pengiriman dokumentasi foto muatan di atas bak truk dan surat jalan resmi saat armada keluar dari timbangan/tambang.</p>
-          </div>
+          <h3 class="font-extrabold text-[#1e293b] text-base mb-2">Konfirmasi Stok &amp; Akses via WA</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Konfirmasi ketersediaan stok, minta foto atau video material terkini di stockpile, serta pengecekan akses jalan masuk truk via WhatsApp.
+          </p>
         </div>
 
-        <div class="wa-banner">
-          <div>
-            <h3>Siap Mengunci Harga &amp; Jadwal Pengiriman Material?</h3>
-            <p>Klik tombol di samping untuk mengirim rincian lengkap simulasi (material, armada, volume muatan, titik muat, link Google Maps bongkar, jarak, dan total estimasi) langsung ke WhatsApp resmi PT. SPMT.</p>
+        <!-- Langkah 3 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+          <div class="w-10 h-10 rounded-xl bg-[#1e293b] text-[#d97706] font-extrabold text-lg flex items-center justify-center mb-4">
+            3
           </div>
-          <a href="https://wa.me/6281314977473" id="bottomWaBtn" target="_blank" rel="noopener" class="btn btn-wa" style="padding: 16px 26px; font-size: 15.5px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            Kunci Harga &amp; Pesan via WhatsApp
+          <h3 class="font-extrabold text-[#1e293b] text-base mb-2">Kesepakatan Harga &amp; Pembayaran Resmi</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Penetapan harga pasti sesuai kesepakatan bersama dan pembayaran resmi perusahaan sebelum proses pemuatan material dimulai.
+          </p>
+        </div>
+
+        <!-- Langkah 4 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+          <div class="w-10 h-10 rounded-xl bg-[#1e293b] text-[#d97706] font-extrabold text-lg flex items-center justify-center mb-4">
+            4
+          </div>
+          <h3 class="font-extrabold text-[#1e293b] text-base mb-2">Foto Muatan &amp; Surat Jalan Resmi</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Kami kirimkan bukti foto muatan penuh di atas bak truk beserta dokumen surat jalan resmi saat armada keluar dari timbangan tambang.
+          </p>
+        </div>
+      </div>
+
+      <!-- Banner CTA WhatsApp -->
+      <div class="bg-[#1e293b] rounded-2xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="max-w-2xl text-center lg:text-left">
+          <h3 class="text-xl sm:text-2xl font-extrabold mb-2">
+            Siap Mengunci Harga &amp; Jadwal Pengiriman Material Proyek Anda?
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Klik tombol di samping untuk langsung mengirim rincian simulasi kalkulator Anda ke WhatsApp resmi Kantor Pemasaran PT. Sarana Papan Mulia Tambang.
+          </p>
+        </div>
+        <a id="btnOrderWaBottom" href="https://wa.me/6281314977473" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-7 py-4 rounded-xl shadow-lg transition-all text-base shrink-0 w-full lg:w-auto">
+          <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.984-9.969-9.984zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.063 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
+          </svg>
+          Kunci Harga &amp; Pesan via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER RESMI ==================== -->
+  <footer class="bg-[#1e293b] text-slate-300 border-t border-[#475569]/40 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#475569]/40">
+        <div>
+          <img src="logo.png" alt="Logo PT. Sarana Papan Mulia Tambang" class="h-12 w-auto object-contain rounded bg-white p-1 mb-3" />
+          <h4 class="text-white font-extrabold text-base mb-1">PT. Sarana Papan Mulia Tambang</h4>
+          <p class="text-xs text-[#d97706] font-bold uppercase tracking-wider mb-3">Mining, Heavy Equipment &amp; Construction</p>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Suplai material batu andesit, batu split, pasir cuci, basecourse, dan layanan alat berat resmi dari kuari Bojonegara, Banten.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Legalitas &amp; Alamat Tambang</h4>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><strong class="text-white">IUP OP:</strong> 570/08/IUP.OP-DPMPTSP/VI/2019</li>
+            <li><strong class="text-white">Kode WIUP:</strong> 22 3604 5 12 2018 217</li>
+            <li><strong class="text-white">NIB:</strong> 8120101860772 (UKL-UPL / SPPL Resmi)</li>
+            <li><strong class="text-white">Alamat:</strong> Kawasan Papan Tambang, Jl. Lingkar Gunung Santri – Cirangon, Bojonegara, Kab. Serang, Banten 42454</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Kantor Pemasaran</h4>
+          <p class="text-xs sm:text-sm mb-3">
+            Layanan konsultasi pengadaan material, penjadwalan armada, dan permintaan penawaran proyek:
+          </p>
+          <a href="https://wa.me/6281314977473" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-[#d97706] hover:text-white transition-colors">
+            WhatsApp Pemasaran: +62 813-1497-7473
           </a>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 class="footer-title">PT. Sarana Papan Mulia Tambang (PT. SPMT)</h4>
-          <p style="margin: 0 0 10px; line-height: 1.65;">
-            Perusahaan Pertambangan Batu Andesit, Layanan Alat Berat, dan Konstruksi Bangunan dengan tambang resmi milik sendiri di Bojonegara, Kab. Serang.
-          </p>
-          <p style="margin: 0; font-size: 13px; color: #94a3b8;">
-            IUP OP No. 570/08/IUP.OP-DPMPTSP/VI/2019 • WIUP: 22 3604 5 12 2018 217 • NIB: 8120101860772
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Lokasi Tambang &amp; Kantor</h4>
-          <p style="margin: 0; line-height: 1.65;">
-            Kawasan Papan Tambang,<br />
-            Jl. Lingkar Gunung Santri – Cirangon,<br />
-            Bojonegara, Kab. Serang, Banten 42454
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Navigasi Cepat</h4>
-          <ul class="footer-links">
-            <li><a href="#profil">Profil &amp; Legalitas PT. SPMT</a></li>
-            <li><a href="#katalog">Katalog Material Tambang</a></li>
-            <li><a href="#kalkulator">Kalkulator Estimasi &amp; Peta</a></li>
-            <li><a href="#alur-pesan">Alur Pemesanan Amanah</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2027 PT. Sarana Papan Mulia Tambang. Hak Cipta Dilindungi.</span>
-        <span>Area Layanan: Cilegon, Serang, Bojonegara &amp; Banten</span>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; 2027 PT. Sarana Papan Mulia Tambang. Hak Cipta Dilindungi.</p>
+        <p>Tambang Resmi Bojonegara — Banten</p>
       </div>
     </div>
   </footer>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Leaflet.js CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <script>
-    // Nomor WhatsApp Kantor Pemasaran Resmi PT. Sarana Papan Mulia Tambang
-    var WA_NUMBER = '6281314977473';
+    // ==================== MENU MOBILE ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
 
-    // Menu Mobile
-    var mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    var mobileDrawer = document.getElementById('mobileDrawer');
+    mobileMenuBtn.addEventListener('click', function () {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
 
-    if (mobileMenuBtn && mobileDrawer) {
-      mobileMenuBtn.addEventListener('click', function () {
-        var isOpen = mobileDrawer.classList.toggle('open');
-        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
       });
-    }
+    });
 
-    function closeMobileMenu() {
-      if (mobileDrawer) {
-        mobileDrawer.classList.remove('open');
-      }
-      if (mobileMenuBtn) {
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    // Format Rupiah
-    function formatRupiah(angka) {
-      return 'Rp ' + Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    }
-
-    // State Kalkulator
-    var calcState = {
-      originLat: -5.9750,
-      originLng: 106.0750,
-      originName: 'Tambang PT. Sarana Papan Mulia Tambang – Jl. Lingkar Gunung Santri-Cirangon, Bojonegara',
-      destLat: -6.0174,
-      destLng: 106.0538,
-      destName: 'Cilegon, Banten',
-      distanceKm: 7.5
-    };
-
-    // Elemen DOM Kalkulator
-    var materialSelect = document.getElementById('materialSelect');
-    var originSelect = document.getElementById('originSelect');
-    var volumeSelect = document.getElementById('volumeSelect');
-    var armadaRadios = document.querySelectorAll('input[name="armada"]');
-    var cardColt = document.getElementById('cardColt');
-    var cardTronton = document.getElementById('cardTronton');
-    var destSearchInput = document.getElementById('destSearchInput');
-    var searchDestBtn = document.getElementById('searchDestBtn');
-    var searchResults = document.getElementById('searchResults');
-    var locateMeBtn = document.getElementById('locateMeBtn');
-    var routeStatusText = document.getElementById('routeStatusText');
-
-    // Pilih Material langsung dari Kartu Katalog Statis
-    function pilihMaterialDariKatalog(kodeMaterial) {
-      if (materialSelect) {
-        materialSelect.value = kodeMaterial;
-        updateCalculation();
-        var el = document.getElementById('kalkulator');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+    // ==================== HELPER PILIH MATERIAL DARI KATALOG ====================
+    function pilihMaterialDariKatalog(namaMaterial) {
+      const selectMaterial = document.getElementById('selectMaterial');
+      for (let i = 0; i < selectMaterial.options.length; i++) {
+        if (selectMaterial.options[i].value === namaMaterial) {
+          selectMaterial.selectedIndex = i;
+          break;
         }
       }
+      updateCalculations();
+      document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Update pilihan volume sesuai armada yang dipilih
-    function syncVolumeOptions(armadaVal) {
-      if (!volumeSelect) return;
-      volumeSelect.innerHTML = '';
-      if (armadaVal === 'tronton') {
-        [22, 23, 24].forEach(function (v) {
-          var opt = document.createElement('option');
-          opt.value = String(v);
-          opt.textContent = v + ' m³ (Dump Truck Tronton' + (v === 24 ? ' — Indeks Penuh' : '') + ')';
-          if (v === 24) opt.selected = true;
-          volumeSelect.appendChild(opt);
-        });
-      } else {
-        [7, 8, 9, 10].forEach(function (v) {
-          var opt = document.createElement('option');
-          opt.value = String(v);
-          opt.textContent = v + ' m³ (Dump Truck Colt Diesel' + (v === 10 ? ' — Indeks Penuh' : '') + ')';
-          if (v === 10) opt.selected = true;
-          volumeSelect.appendChild(opt);
-        });
-      }
+    // ==================== KALKULATOR, PETA LEAFLET, OSRM & NOMINATIM ====================
+    const selectMaterial = document.getElementById('selectMaterial');
+    const selectOrigin = document.getElementById('selectOrigin');
+    const selectFleet = document.getElementById('selectFleet');
+    const selectVolume = document.getElementById('selectVolume');
+    const searchAddressInput = document.getElementById('searchAddress');
+    const btnSearchAddress = document.getElementById('btnSearchAddress');
+    const searchStatus = document.getElementById('searchStatus');
+    const searchResults = document.getElementById('searchResults');
+    const routeLoadingBadge = document.getElementById('routeLoadingBadge');
+    const distanceSourceNote = document.getElementById('distanceSourceNote');
+
+    const destLabelEl = document.getElementById('destLabel');
+    const destCoordsEl = document.getElementById('destCoords');
+    const outDistanceEl = document.getElementById('outDistance');
+    const outMaterialCostEl = document.getElementById('outMaterialCost');
+    const outFreightCostEl = document.getElementById('outFreightCost');
+    const outTotalFrancoEl = document.getElementById('outTotalFranco');
+    const outPerM3El = document.getElementById('outPerM3');
+    const btnOrderWa = document.getElementById('btnOrderWa');
+    const btnOrderWaBottom = document.getElementById('btnOrderWaBottom');
+
+    let currentOrigin = { lat: -5.9750, lng: 106.0750 };
+    let currentDest = { lat: -6.0025, lng: 106.0511, label: 'Kota Cilegon, Banten' };
+    let currentDistanceKm = 8.5;
+
+    // Inisialisasi Peta Leaflet berpusat di Bojonegara - Cilegon - Serang
+    const map = L.map('map', {
+      center: [-5.9750, 106.0750],
+      zoom: 12,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Custom Icon Marker
+    const originIcon = L.divIcon({
+      className: 'custom-origin-marker',
+      html: '<div style="width:18px;height:18px;background:#1e293b;border:3px solid #ffffff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.45);"></div>',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+
+    const destIcon = L.divIcon({
+      className: 'custom-dest-marker',
+      html: '<div style="width:22px;height:22px;background:#d97706;border:3px solid #ffffff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.5);"></div>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11]
+    });
+
+    const originMarker = L.marker([currentOrigin.lat, currentOrigin.lng], {
+      icon: originIcon
+    }).addTo(map).bindPopup('<strong>Titik Muat:</strong><br>' + selectOrigin.options[selectOrigin.selectedIndex].text);
+
+    const destMarker = L.marker([currentDest.lat, currentDest.lng], {
+      icon: destIcon,
+      draggable: true
+    }).addTo(map).bindPopup('<strong>Titik Bongkar (Geser pin atau klik peta)</strong>');
+
+    let routeLine = null;
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
     }
 
-    // Ambil armada terpilih
-    function getSelectedArmada() {
-      var checked = document.querySelector('input[name="armada"]:checked');
-      if (!checked) {
-        return {
-          val: 'coltdiesel',
-          rate: 12000,
-          name: 'Dump Truck Colt Diesel (Bak Indeks 7 – 10 m³)'
-        };
-      }
-      return {
-        val: checked.value,
-        rate: parseInt(checked.getAttribute('data-rate'), 10),
-        name: checked.getAttribute('data-name')
-      };
-    }
-
-    // Kalkulasi & Pembaruan Link WhatsApp
-    function updateCalculation() {
-      var matOpt = materialSelect.options[materialSelect.selectedIndex];
-      var matPrice = parseInt(matOpt.getAttribute('data-price'), 10);
-      var matName = matOpt.getAttribute('data-name');
-
-      var armada = getSelectedArmada();
-      var volume = parseInt(volumeSelect.value || '10', 10);
-      var jarak = calcState.distanceKm;
-
-      var hargaMaterial = matPrice * volume;
-      var ongkosArmada = Math.round(jarak * armada.rate);
-      var totalFranco = hargaMaterial + ongkosArmada;
-      var francoPerM3 = Math.round(totalFranco / volume);
-
-      document.getElementById('resOriginLabel').textContent =
-        calcState.originName.indexOf('Tambang') !== -1 ? 'Tambang PT. SPMT – Bojonegara' : 'Stockpile Cilegon–Bojonegara';
-      document.getElementById('resDestLabel').textContent = calcState.destName;
-      document.getElementById('resDistance').textContent = jarak.toFixed(1) + ' km';
-      document.getElementById('resVolText').textContent = volume;
-      document.getElementById('resMaterialCost').textContent = formatRupiah(hargaMaterial);
-      document.getElementById('resRateText').textContent = formatRupiah(armada.rate) + '/km';
-      document.getElementById('resFreightCost').textContent = formatRupiah(ongkosArmada);
-      document.getElementById('resTotalCost').textContent = formatRupiah(totalFranco);
-      document.getElementById('resPerM3Cost').textContent = '± ' + formatRupiah(francoPerM3) + ' / m³ Franco';
-
-      // Susun pesan WhatsApp terstruktur
-      var gmapsLink = 'https://www.google.com/maps?q=' + calcState.destLat.toFixed(6) + ',' + calcState.destLng.toFixed(6);
-      var waMessage =
-        'Assalamu\'alaikum / Halo Kantor Pemasaran *PT. Sarana Papan Mulia Tambang (PT. SPMT)*,\n' +
-        'Saya ingin mengunci harga & menanyakan ketersediaan stok material berikut:\n\n' +
-        '• *Nama Material:* ' + matName + '\n' +
-        '• *Pilihan Armada:* ' + armada.name + '\n' +
-        '• *Volume Muatan:* ' + volume + ' m³\n' +
-        '• *Titik Muat:* ' + calcState.originName + '\n' +
-        '• *Titik Bongkar:* ' + calcState.destName + '\n' +
-        '• *Link Google Maps Titik Bongkar:* ' + gmapsLink + '\n' +
-        '• *Jarak Tempuh:* ' + jarak.toFixed(1) + ' km\n' +
-        '• *Estimasi Harga Material:* ' + formatRupiah(hargaMaterial) + '\n' +
-        '• *Estimasi Ongkos Armada:* ' + formatRupiah(ongkosArmada) + '\n' +
-        '• *Total Estimasi Harga Franco:* ' + formatRupiah(totalFranco) + '\n\n' +
-        'Mohon info ketersediaan stok, foto/video material terkini, serta konfirmasi harga pasti. Terima kasih.';
-
-      var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMessage);
-      var calcWaBtn = document.getElementById('calcWaBtn');
-      var bottomWaBtn = document.getElementById('bottomWaBtn');
-      if (calcWaBtn) calcWaBtn.href = waUrl;
-      if (bottomWaBtn) bottomWaBtn.href = waUrl;
-    }
-
-    // Inisialisasi Peta Leaflet
-    var map, originMarker, destMarker, routeLayer;
-
-    function initMap() {
-      if (typeof L === 'undefined') {
-        routeStatusText.textContent = 'Peta sedang offline — menggunakan estimasi jarak';
-        updateCalculation();
-        return;
-      }
-
-      map = L.map('map', {
-        center: [-5.9750, 106.0750],
-        zoom: 12,
-        scrollWheelZoom: false
-      });
-
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(map);
-
-      var originIcon = L.divIcon({
-        className: 'custom-origin-pin',
-        html: '<div style="width:28px;height:28px;border-radius:50%;background:#1e293b;border:3px solid #d97706;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,0.35);">M</div>',
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
-      });
-
-      var destIcon = L.divIcon({
-        className: 'custom-dest-pin',
-        html: '<div style="width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#dc2626;border:3px solid #ffffff;box-shadow:0 4px 12px rgba(0,0,0,0.35);"></div>',
-        iconSize: [30, 30],
-        iconAnchor: [15, 30]
-      });
-
-      originMarker = L.marker([calcState.originLat, calcState.originLng], { icon: originIcon })
-        .addTo(map)
-        .bindPopup('<strong>Titik Muat:</strong><br>' + calcState.originName);
-
-      destMarker = L.marker([calcState.destLat, calcState.destLng], {
-        icon: destIcon,
-        draggable: true
-      })
-        .addTo(map)
-        .bindPopup('<strong>Titik Bongkar Proyek</strong><br>Geser pin ini untuk menyesuaikan titik.');
-
-      // Drag pin tujuan
-      destMarker.on('dragend', function (e) {
-        var pos = e.target.getLatLng();
-        calcState.destLat = pos.lat;
-        calcState.destLng = pos.lng;
-        calcState.destName = 'Titik Peta (' + pos.lat.toFixed(4) + ', ' + pos.lng.toFixed(4) + ')';
-        calculateRoute();
-      });
-
-      // Klik langsung di peta
-      map.on('click', function (e) {
-        calcState.destLat = e.latlng.lat;
-        calcState.destLng = e.latlng.lng;
-        calcState.destName = 'Titik Peta (' + e.latlng.lat.toFixed(4) + ', ' + e.latlng.lng.toFixed(4) + ')';
-        destMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
-        calculateRoute();
-      });
-
-      calculateRoute();
-    }
-
-    // Rumus Haversine cadangan jika API rute sibuk
     function haversineKm(lat1, lon1, lat2, lon2) {
-      var R = 6371;
-      var dLat = (lat2 - lat1) * Math.PI / 180;
-      var dLon = (lon2 - lon1) * Math.PI / 180;
-      var a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       return R * c;
     }
 
-    // Hitung Rute Otomatis via OSRM Routing API
-    function calculateRoute() {
-      routeStatusText.textContent = 'Menghitung rute jalan truk...';
+    // Update pilihan volume sesuai jenis armada
+    function populateVolumeOptions() {
+      const fleetType = selectFleet.value;
+      const previousVal = selectVolume.value;
+      selectVolume.innerHTML = '';
 
-      var url = 'https://router.project-osrm.org/route/v1/driving/' +
-        calcState.originLng + ',' + calcState.originLat + ';' +
-        calcState.destLng + ',' + calcState.destLat +
-        '?overview=full&geometries=geojson';
+      const options = fleetType === 'colt'
+        ? [
+            { val: 7, text: '7 m³ (Colt Diesel)' },
+            { val: 8, text: '8 m³ (Colt Diesel)' },
+            { val: 9, text: '9 m³ (Colt Diesel)' },
+            { val: 10, text: '10 m³ (Colt Diesel)' }
+          ]
+        : [
+            { val: 22, text: '22 m³ (Tronton)' },
+            { val: 23, text: '23 m³ (Tronton)' },
+            { val: 24, text: '24 m³ (Tronton)' }
+          ];
 
-      fetch(url)
-        .then(function (res) {
-          if (!res.ok) throw new Error('OSRM error');
-          return res.json();
-        })
-        .then(function (data) {
-          if (!data.routes || !data.routes.length) throw new Error('Rute tidak ditemukan');
-
-          var route = data.routes[0];
-          calcState.distanceKm = Math.max(1, route.distance / 1000);
-
-          if (routeLayer && map) {
-            map.removeLayer(routeLayer);
-          }
-
-          if (map && typeof L !== 'undefined') {
-            routeLayer = L.geoJSON(route.geometry, {
-              style: {
-                color: '#d97706',
-                weight: 5,
-                opacity: 0.9
-              }
-            }).addTo(map);
-
-            var bounds = L.latLngBounds([
-              [calcState.originLat, calcState.originLng],
-              [calcState.destLat, calcState.destLng]
-            ]);
-            map.fitBounds(bounds, { padding: [38, 38] });
-          }
-
-          routeStatusText.textContent = 'Rute jalan ditemukan: ' + calcState.distanceKm.toFixed(1) + ' km';
-          updateCalculation();
-        })
-        .catch(function () {
-          // Cadangan estimasi faktor jalan 1.35x garis lurus
-          var lurus = haversineKm(calcState.originLat, calcState.originLng, calcState.destLat, calcState.destLng);
-          calcState.distanceKm = Math.max(1, lurus * 1.35);
-
-          if (routeLayer && map) {
-            map.removeLayer(routeLayer);
-          }
-          if (map && typeof L !== 'undefined') {
-            routeLayer = L.polyline([
-              [calcState.originLat, calcState.originLng],
-              [calcState.destLat, calcState.destLng]
-            ], {
-              color: '#d97706',
-              weight: 4,
-              dashArray: '8, 8'
-            }).addTo(map);
-
-            map.fitBounds(routeLayer.getBounds(), { padding: [38, 38] });
-          }
-
-          routeStatusText.textContent = 'Estimasi jarak rute: ' + calcState.distanceKm.toFixed(1) + ' km';
-          updateCalculation();
-        });
+      options.forEach(function (opt, idx) {
+        const optionEl = document.createElement('option');
+        optionEl.value = opt.val;
+        optionEl.textContent = opt.text;
+        if (String(opt.val) === previousVal || (idx === options.length - 1 && !options.some(o => String(o.val) === previousVal))) {
+          optionEl.selected = true;
+        }
+        selectVolume.appendChild(optionEl);
+      });
     }
 
-    // Pilih cepat area populer
-    function setQuickDestination(lat, lng, label) {
-      calcState.destLat = lat;
-      calcState.destLng = lng;
-      calcState.destName = label;
-      if (destSearchInput) destSearchInput.value = label;
-      if (searchResults) searchResults.classList.remove('visible');
+    // Hitung rute jalan via OSRM API
+    async function calculateRouteAndDistance() {
+      routeLoadingBadge.classList.remove('hidden');
 
-      if (destMarker) {
-        destMarker.setLatLng([lat, lng]);
-      }
-      calculateRoute();
-    }
+      const oLat = currentOrigin.lat;
+      const oLng = currentOrigin.lng;
+      const dLat = currentDest.lat;
+      const dLng = currentDest.lng;
 
-    // Pencarian Alamat / Kecamatan via Nominatim OpenStreetMap API
-    function searchNominatim() {
-      var query = destSearchInput.value.trim();
-      if (!query) return;
+      const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${oLng},${oLat};${dLng},${dLat}?overview=full&geometries=geojson`;
 
-      searchResults.innerHTML = '<div class="search-result-item">Mencari lokasi...</div>';
-      searchResults.classList.add('visible');
+      try {
+        const response = await fetch(osrmUrl);
+        if (!response.ok) throw new Error('OSRM HTTP Error');
+        const data = await response.json();
 
-      var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' +
-        encodeURIComponent(query) + '&countrycodes=id&limit=5';
+        if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
+          const route = data.routes[0];
+          currentDistanceKm = Math.max(1, Number((route.distance / 1000).toFixed(1)));
+          distanceSourceNote.textContent = 'Rute Jalan OSRM';
 
-      fetch(url)
-        .then(function (res) { return res.json(); })
-        .then(function (items) {
-          if ((!items || items.length === 0) && query.toLowerCase().indexOf('banten') === -1) {
-            return fetch('https://nominatim.openstreetmap.org/search?format=json&q=' +
-              encodeURIComponent(query + ', Banten, Indonesia') + '&countrycodes=id&limit=5')
-              .then(function (r) { return r.json(); });
-          }
-          return items;
-        })
-        .then(function (items) {
-          searchResults.innerHTML = '';
-          if (!items || items.length === 0) {
-            searchResults.innerHTML = '<div class="search-result-item">Alamat tidak ditemukan. Silakan klik langsung pada peta atau gunakan tombol area cepat.</div>';
-            return;
-          }
-
-          items.forEach(function (item) {
-            var div = document.createElement('div');
-            div.className = 'search-result-item';
-            div.textContent = item.display_name;
-            div.addEventListener('click', function () {
-              var lat = parseFloat(item.lat);
-              var lng = parseFloat(item.lon);
-              var shortName = item.display_name.split(',').slice(0, 3).join(', ');
-              setQuickDestination(lat, lng, shortName);
-            });
-            searchResults.appendChild(div);
+          const latLngs = route.geometry.coordinates.map(function (coord) {
+            return [coord[1], coord[0]];
           });
-        })
-        .catch(function () {
-          searchResults.innerHTML = '<div class="search-result-item">Gagal terhubung ke pencarian alamat. Silakan klik langsung di peta.</div>';
-        });
-    }
 
-    // Event Listeners
-    if (materialSelect) {
-      materialSelect.addEventListener('change', updateCalculation);
-    }
+          if (routeLine) {
+            map.removeLayer(routeLine);
+          }
+          routeLine = L.polyline(latLngs, {
+            color: '#d97706',
+            weight: 5,
+            opacity: 0.9
+          }).addTo(map);
 
-    if (volumeSelect) {
-      volumeSelect.addEventListener('change', updateCalculation);
-    }
-
-    if (originSelect) {
-      originSelect.addEventListener('change', function () {
-        var opt = originSelect.options[originSelect.selectedIndex];
-        calcState.originLat = parseFloat(opt.getAttribute('data-lat'));
-        calcState.originLng = parseFloat(opt.getAttribute('data-lng'));
-        calcState.originName = opt.getAttribute('data-name');
-
-        if (originMarker) {
-          originMarker.setLatLng([calcState.originLat, calcState.originLng]);
-          originMarker.setPopupContent('<strong>Titik Muat:</strong><br>' + calcState.originName);
-        }
-        calculateRoute();
-      });
-    }
-
-    armadaRadios.forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        if (radio.value === 'tronton') {
-          cardTronton.classList.add('active');
-          cardColt.classList.remove('active');
+          const group = L.featureGroup([originMarker, destMarker, routeLine]);
+          map.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: 14 });
         } else {
-          cardColt.classList.add('active');
-          cardTronton.classList.remove('active');
+          throw new Error('Rute tidak ditemukan');
         }
-        syncVolumeOptions(radio.value);
-        updateCalculation();
-      });
+      } catch (err) {
+        // Fallback jika koneksi ke server OSRM mengalami gangguan
+        const straightDist = haversineKm(oLat, oLng, dLat, dLng);
+        currentDistanceKm = Math.max(1, Number((straightDist * 1.35).toFixed(1)));
+        distanceSourceNote.textContent = 'Estimasi Rute Jalan';
+
+        if (routeLine) {
+          map.removeLayer(routeLine);
+        }
+        routeLine = L.polyline([[oLat, oLng], [dLat, dLng]], {
+          color: '#d97706',
+          weight: 4,
+          dashArray: '8, 8',
+          opacity: 0.9
+        }).addTo(map);
+
+        const group = L.featureGroup([originMarker, destMarker, routeLine]);
+        map.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: 14 });
+      } finally {
+        routeLoadingBadge.classList.add('hidden');
+        updateCalculations();
+      }
+    }
+
+    // Hitung total biaya dan update link WhatsApp
+    function updateCalculations() {
+      const materialOption = selectMaterial.options[selectMaterial.selectedIndex];
+      const materialName = materialOption.value;
+      const materialPricePerM3 = Number(materialOption.getAttribute('data-price'));
+
+      const originName = selectOrigin.options[selectOrigin.selectedIndex].text;
+
+      const fleetOption = selectFleet.options[selectFleet.selectedIndex];
+      const fleetName = fleetOption.text;
+      const fleetRatePerKm = Number(fleetOption.getAttribute('data-rate'));
+
+      const volumeM3 = Number(selectVolume.value);
+
+      const materialTotal = materialPricePerM3 * volumeM3;
+      const freightTotal = Math.round(currentDistanceKm * fleetRatePerKm);
+      const grandTotal = materialTotal + freightTotal;
+      const estimatedPerM3 = Math.round(grandTotal / volumeM3);
+
+      outDistanceEl.textContent = currentDistanceKm.toLocaleString('id-ID') + ' km';
+      outMaterialCostEl.textContent = formatRupiah(materialTotal);
+      outFreightCostEl.textContent = formatRupiah(freightTotal);
+      outTotalFrancoEl.textContent = formatRupiah(grandTotal);
+      outPerM3El.textContent = 'Estimasi per m³ sampai lokasi: ' + formatRupiah(estimatedPerM3) + ' / m³';
+
+      destLabelEl.textContent = currentDest.label;
+      destCoordsEl.textContent = currentDest.lat.toFixed(4) + ', ' + currentDest.lng.toFixed(4);
+
+      const gmapsDestLink = `https://maps.google.com/?q=${currentDest.lat.toFixed(5)},${currentDest.lng.toFixed(5)}`;
+
+      const waMessage = [
+        'Halo Tim Pemasaran PT. Sarana Papan Mulia Tambang (PT. SPMT),',
+        'Saya ingin mengunci harga & menanyakan jadwal pengiriman material berdasarkan simulasi website:',
+        '',
+        `*Material:* ${materialName}`,
+        `*Pilihan Armada:* ${fleetName}`,
+        `*Volume Muatan:* ${volumeM3} m³ / ritase`,
+        `*Titik Muat:* ${originName}`,
+        `*Titik Bongkar:* ${currentDest.label}`,
+        `*Link Google Maps Titik Bongkar:* ${gmapsDestLink}`,
+        `*Jarak Tempuh:* ${currentDistanceKm.toLocaleString('id-ID')} km`,
+        `*Estimasi Harga Material:* ${formatRupiah(materialTotal)}`,
+        `*Estimasi Ongkos Armada:* ${formatRupiah(freightTotal)}`,
+        `*Total Estimasi Harga Franco:* ${formatRupiah(grandTotal)}`,
+        '',
+        'Mohon konfirmasi stok, foto/video material terkini, serta ketersediaan armada. Terima kasih.'
+      ].join('\n');
+
+      const waHref = 'https://wa.me/6281314977473?text=' + encodeURIComponent(waMessage);
+      btnOrderWa.setAttribute('href', waHref);
+      btnOrderWaBottom.setAttribute('href', waHref);
+    }
+
+    // Set lokasi tujuan dari tombol cepat atau pencarian
+    function setQuickDestination(lat, lng, label) {
+      currentDest = { lat: Number(lat), lng: Number(lng), label: label };
+      destMarker.setLatLng([currentDest.lat, currentDest.lng]);
+      searchResults.classList.add('hidden');
+      calculateRouteAndDistance();
+    }
+
+    // Event klik peta untuk memindahkan pin tujuan
+    map.on('click', function (e) {
+      currentDest = {
+        lat: e.latlng.lat,
+        lng: e.latlng.lng,
+        label: 'Titik Pin Peta (' + e.latlng.lat.toFixed(4) + ', ' + e.latlng.lng.toFixed(4) + ')'
+      };
+      destMarker.setLatLng([currentDest.lat, currentDest.lng]);
+      calculateRouteAndDistance();
     });
 
-    if (searchDestBtn) {
-      searchDestBtn.addEventListener('click', searchNominatim);
-    }
-
-    if (destSearchInput) {
-      destSearchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          searchNominatim();
-        }
-      });
-    }
-
-    if (locateMeBtn) {
-      locateMeBtn.addEventListener('click', function () {
-        if (!navigator.geolocation) {
-          alert('Perangkat Anda tidak mendukung fitur GPS.');
-          return;
-        }
-        routeStatusText.textContent = 'Mengambil koordinat GPS Anda...';
-        navigator.geolocation.getCurrentPosition(
-          function (pos) {
-            setQuickDestination(
-              pos.coords.latitude,
-              pos.coords.longitude,
-              'Lokasi GPS Saya (' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4) + ')'
-            );
-          },
-          function () {
-            routeStatusText.textContent = 'Izin lokasi ditolak — silakan klik di peta';
-          },
-          { enableHighAccuracy: true, timeout: 8000 }
-        );
-      });
-    }
-
-    // Jalankan inisialisasi saat halaman siap
-    document.addEventListener('DOMContentLoaded', function () {
-      updateCalculation();
-      initMap();
+    // Event geser pin tujuan
+    destMarker.on('dragend', function (e) {
+      const pos = e.target.getLatLng();
+      currentDest = {
+        lat: pos.lat,
+        lng: pos.lng,
+        label: 'Titik Pin Peta (' + pos.lat.toFixed(4) + ', ' + pos.lng.toFixed(4) + ')'
+      };
+      calculateRouteAndDistance();
     });
+
+    // Event ganti titik muat
+    selectOrigin.addEventListener('change', function () {
+      const parts = selectOrigin.value.split(',');
+      currentOrigin = { lat: Number(parts[0]), lng: Number(parts[1]) };
+      originMarker.setLatLng([currentOrigin.lat, currentOrigin.lng]);
+      originMarker.setPopupContent('<strong>Titik Muat:</strong><br>' + selectOrigin.options[selectOrigin.selectedIndex].text);
+      calculateRouteAndDistance();
+    });
+
+    // Event ganti material, armada, atau volume
+    selectMaterial.addEventListener('change', updateCalculations);
+    selectFleet.addEventListener('change', function () {
+      populateVolumeOptions();
+      updateCalculations();
+    });
+    selectVolume.addEventListener('change', updateCalculations);
+
+    // Pencarian alamat via Nominatim OpenStreetMap API
+    async function searchAddressNominatim() {
+      const query = searchAddressInput.value.trim();
+      if (!query) {
+        searchStatus.textContent = 'Silakan ketik nama kecamatan, kota, atau alamat proyek terlebih dahulu.';
+        return;
+      }
+
+      searchStatus.textContent = 'Mencari lokasi di peta...';
+      searchResults.classList.add('hidden');
+      searchResults.innerHTML = '';
+
+      const searchQuery = query.toLowerCase().includes('indonesia') || query.toLowerCase().includes('banten')
+        ? query
+        : query + ', Banten, Indonesia';
+
+      const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5&q=' + encodeURIComponent(searchQuery);
+
+      try {
+        const res = await fetch(url, {
+          headers: { 'Accept': 'application/json' }
+        });
+        const items = await res.json();
+
+        if (!items || items.length === 0) {
+          // Coba pencarian ulang tanpa tambahan kata Banten
+          const fallbackRes = await fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=id&limit=5&q=' + encodeURIComponent(query));
+          const fallbackItems = await fallbackRes.json();
+          renderNominatimResults(fallbackItems);
+        } else {
+          renderNominatimResults(items);
+        }
+      } catch (err) {
+        searchStatus.textContent = 'Pencarian alamat gagal terhubung. Silakan klik langsung di peta atau gunakan tombol wilayah cepat.';
+      }
+    }
+
+    function renderNominatimResults(items) {
+      if (!items || items.length === 0) {
+        searchStatus.textContent = 'Lokasi tidak ditemukan. Coba kata kunci kecamatan lain atau klik langsung pin pada peta.';
+        return;
+      }
+
+      searchStatus.textContent = 'Pilih salah satu hasil lokasi di bawah ini:';
+      searchResults.classList.remove('hidden');
+      searchResults.innerHTML = '';
+
+      items.forEach(function (item) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-2.5 text-xs font-medium text-[#1e293b] hover:bg-[#d97706]/15 transition-colors block';
+        btn.textContent = item.display_name;
+        btn.addEventListener('click', function () {
+          setQuickDestination(parseFloat(item.lat), parseFloat(item.lon), item.display_name.split(',').slice(0, 3).join(', '));
+          searchStatus.textContent = 'Lokasi tujuan diperbarui.';
+        });
+        searchResults.appendChild(btn);
+      });
+    }
+
+    btnSearchAddress.addEventListener('click', searchAddressNominatim);
+    searchAddressInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchAddressNominatim();
+      }
+    });
+
+    // Inisialisasi awal saat halaman dimuat
+    populateVolumeOptions();
+    calculateRouteAndDistance();
   </script>
 </body>
 </html>
