@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="PT. Sarana Papan Mulia Tambang (PT. SPMT) — Suplai Material Batu Andesit, Batu Split, Pasir Cuci, Basecourse & Abu Batu langsung dari tambang resmi IUP OP Bojonegara, Kab. Serang, Banten." />
-  <title>PT. Sarana Papan Mulia Tambang | Suplai Material Batu Andesit &amp; Pasir Resmi</title>
+  <title>PT. Sarana Papan Mulia Tambang (PT. SPMT) — Tambang Batu Andesit &amp; Pasir Resmi Bojonegara, Banten</title>
+  <meta name="description" content="Suplai material batu andesit, split, basecourse, abu batu, dan pasir langsung dari tambang resmi PT. Sarana Papan Mulia Tambang di Bojonegara, Kab. Serang, Banten. Takaran penuh, legalitas IUP OP terjamin." />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,156 +17,309 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
           colors: {
-            slateDark: '#1e293b',
-            miningGold: '#d97706',
-            miningGoldHover: '#b45309',
-            steelGray: '#475569',
-          }
-        }
-      }
-    }
+            slatecorp: '#1e293b',
+            goldmine: '#d97706',
+            goldminehover: '#b45309',
+            steelgray: '#475569',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
   </script>
 
   <!-- Leaflet.js CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Korporat Base Styling & Perbaikan Safari Mobile */
+    html, body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1e293b;
       background-color: #ffffff;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Pastikan kontrol Leaflet tidak menimpa Header Fixed */
+    .leaflet-pane,
+    .leaflet-top,
+    .leaflet-bottom {
+      z-index: 10 !important;
+    }
+
+    /* Pola halus industri di latar Hero */
     .hero-pattern {
       background-color: #1e293b;
       background-image:
-        radial-gradient(at 85% 15%, rgba(217, 119, 6, 0.16) 0px, transparent 50%),
-        radial-gradient(at 10% 90%, rgba(71, 85, 105, 0.35) 0px, transparent 50%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(at 85% 15%, rgba(217, 119, 6, 0.20) 0px, transparent 50%),
+        radial-gradient(at 10% 85%, rgba(71, 85, 105, 0.35) 0px, transparent 55%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #273549 100%);
     }
-    /* Memastikan kontrol peta Leaflet tidak menimpa header fixed */
-    .leaflet-container {
-      z-index: 10 !important;
-      font-family: inherit;
+
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-    .leaflet-top, .leaflet-bottom {
-      z-index: 20 !important;
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1e293b;
     }
   </style>
 </head>
-<body class="antialiased overflow-x-hidden bg-white text-[#1e293b]">
+<body class="bg-white text-[#1e293b] selection:bg-[#d97706] selection:text-white">
 
-  <!-- ==================== 1. HEADER & NAVIGASI ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-[1100] bg-[#1e293b]/95 backdrop-blur-md border-b border-[#475569]/40 shadow-lg">
+  <!-- ==================== HEADER / NAVBAR FIXED ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#1e293b]/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between py-2.5 md:py-3">
-        <!-- Logo & Identitas Perusahaan -->
-        <a href="#beranda" class="flex items-center gap-3 min-w-0">
-          <img src="logo.png" alt="Logo PT. Sarana Papan Mulia Tambang" class="h-14 w-auto object-contain rounded bg-white p-1 shrink-0" />
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#beranda" class="flex items-center gap-3 min-w-0 group">
+          <img src="logo.png" alt="Logo PT. Sarana Papan Mulia Tambang" class="h-14 w-auto object-contain rounded bg-white p-1 shrink-0 shadow-sm">
           <div class="min-w-0">
-            <span class="block text-white font-extrabold text-sm sm:text-base lg:text-lg leading-tight tracking-tight truncate">
+            <span class="block text-white font-extrabold text-sm sm:text-base lg:text-lg leading-tight tracking-tight truncate group-hover:text-[#d97706] transition-colors">
               PT. Sarana Papan Mulia Tambang
             </span>
-            <span class="block text-[#d97706] font-semibold text-[11px] sm:text-xs tracking-wide uppercase truncate">
+            <span class="block text-xs text-[#d97706] font-semibold tracking-wide truncate">
               Mining, Heavy Equipment &amp; Construction
             </span>
           </div>
         </a>
 
-        <!-- Navigasi Desktop -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200">
           <a href="#profil" class="hover:text-[#d97706] transition-colors">Profil &amp; Legalitas</a>
           <a href="#katalog" class="hover:text-[#d97706] transition-colors">Katalog Material</a>
-          <a href="#kalkulator" class="hover:text-[#d97706] transition-colors">Kalkulator &amp; Peta</a>
-          <a href="#alur-pesan" class="hover:text-[#d97706] transition-colors">Cara Pesan</a>
-          <a href="#kalkulator" class="inline-flex items-center gap-2 bg-[#d97706] hover:bg-[#b45309] text-white px-4 py-2.5 rounded-lg font-bold shadow transition-all">
+          <a href="#kalkulator" class="hover:text-[#d97706] transition-colors">Kalkulator Harga</a>
+          <a href="#alur-pemesanan" class="hover:text-[#d97706] transition-colors">Cara Pesan</a>
+          <a href="#kalkulator" class="inline-flex items-center gap-2 bg-[#d97706] hover:bg-amber-700 text-white px-4 py-2.5 rounded-lg font-bold shadow transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
             Hitung Estimasi
           </a>
         </nav>
 
-        <!-- Tombol Menu Mobile -->
-        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-white bg-[#475569]/40 hover:bg-[#475569]/70 border border-[#475569]/50 focus:outline-none">
-          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
+    </div>
 
-      <!-- Dropdown Menu Mobile -->
-      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#475569]/40 space-y-2">
-        <a href="#profil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Profil &amp; Legalitas Resmi</a>
-        <a href="#katalog" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Katalog Produk Material</a>
-        <a href="#kalkulator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Kalkulator Estimasi &amp; Peta</a>
-        <a href="#alur-pesan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-100 hover:bg-[#475569]/40 font-semibold text-sm">Alur Pemesanan Amanah</a>
-        <a href="https://wa.me/6281314977473?text=Halo%20Kantor%20Pemasaran%20PT.%20Sarana%20Papan%20Mulia%20Tambang%2C%20saya%20ingin%20konsultasi%20pengadaan%20material." target="_blank" rel="noopener noreferrer" class="block text-center bg-[#d97706] hover:bg-[#b45309] text-white px-4 py-3 rounded-lg font-bold text-sm">
-          Hubungi Kantor Pemasaran
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#1e293b] border-t border-slate-700 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+      <a href="#profil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-100 hover:bg-slate-700 hover:text-[#d97706]">Profil &amp; Legalitas</a>
+      <a href="#katalog" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-100 hover:bg-slate-700 hover:text-[#d97706]">Katalog Material Tambang</a>
+      <a href="#kalkulator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-100 hover:bg-slate-700 hover:text-[#d97706]">Kalkulator Harga &amp; Jarak</a>
+      <a href="#alur-pemesanan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-100 hover:bg-slate-700 hover:text-[#d97706]">Alur Pemesanan Amanah</a>
+      <div class="pt-2">
+        <a href="https://maps.app.goo.gl/Gg3vv28DUgdZ1ykv6?g_st=ic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full bg-[#d97706] hover:bg-amber-700 text-white px-4 py-3 rounded-lg font-bold text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Buka Lokasi Tambang di Google Maps
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section id="beranda" class="hero-pattern pt-32 md:pt-36 pb-16 md:pb-24 text-white relative overflow-hidden">
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <!-- Padding-top pt-32 agar judul utama aman & tidak tertutup header fixed di layar HP -->
+  <section id="beranda" class="hero-pattern text-white pt-32 pb-16 sm:pt-36 sm:pb-24 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d97706]/20 border border-[#d97706]/40 text-[#fbbf24] text-xs sm:text-sm font-bold mb-6">
+        <!-- Badge Legalitas -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d97706]/20 border border-[#d97706]/50 text-amber-300 text-xs sm:text-sm font-semibold mb-6">
           <span class="w-2 h-2 rounded-full bg-[#d97706] animate-pulse"></span>
-          Tambang Resmi IUP OP Bojonegara — Kab. Serang, Banten
+          Izin Tambang Resmi IUP OP • Kuari Bojonegara, Serang — Banten
         </div>
 
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white mb-5">
+        <!-- Judul Utama -->
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
           Suplai Material Batu Andesit &amp; Pasir Langsung dari Tambang Resmi — <span class="text-[#d97706]">Takaran Penuh, Legalitas Terjamin</span>
         </h1>
 
+        <!-- Subjudul -->
         <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl">
           Mitra pengadaan material konstruksi dan infrastruktur terpercaya untuk proyek industri, jalan raya, dan bangunan area Cilegon, Serang, Bojonegara, dan Banten.
         </p>
 
         <!-- 3 Keunggulan Utama -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-9">
-          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-lg bg-[#d97706]/20 text-[#d97706] flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-9">
+          <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3.5">
+            <div class="w-10 h-10 rounded-lg bg-[#d97706] flex items-center justify-center shrink-0 text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
             <div>
               <p class="font-bold text-sm text-white">Izin Tambang Resmi (IUP OP)</p>
-              <p class="text-xs text-slate-300">Dokumen legal &amp; faktur jelas</p>
+              <p class="text-xs text-slate-300">Legalitas lengkap &amp; aman audit proyek</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-lg bg-[#d97706]/20 text-[#d97706] flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3.5">
+            <div class="w-10 h-10 rounded-lg bg-[#d97706] flex items-center justify-center shrink-0 text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
               </svg>
             </div>
             <div>
               <p class="font-bold text-sm text-white">Kubikasi Jujur &amp; Terukur</p>
-              <p class="text-xs text-slate-300">Indeks bak penuh sesuai ritase</p>
+              <p class="text-xs text-slate-300">Bak indeks standar &amp; takaran penuh</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-lg bg-[#d97706]/20 text-[#d97706] flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3.5">
+            <div class="w-10 h-10 rounded-lg bg-[#d97706] flex items-center justify-center shrink-0 text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
               </svg>
             </div>
             <div>
               <p class="font-bold text-sm text-white">Transaksi Transparan &amp; Amanah</p>
-              <p class="text-xs text-slate-300">Foto muatan &amp; surat jalan resmi</p>
+              <p class="text-xs text-slate-300">Surat jalan resmi &amp; harga terbuka</p>
             </div>
+          </div>
+        </div>
+
+        <!-- Tombol Utama -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#kalkulator" class="inline-flex items-center justify-center gap-2.5 bg-[#d97706] hover:bg-amber-700 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-amber-900/30 transition-all text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            Hitung Estimasi Harga &amp; Jarak
+          </a>
+
+          <a href="https://maps.app.goo.gl/Gg3vv28DUgdZ1ykv6?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-slate-400/50 font-bold px-7 py-4 rounded-xl transition-all text-base">
+            <svg class="w-5 h-5 text-[#d97706]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Buka Lokasi Tambang di Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. PROFIL & LEGALITAS PERUSAHAAN ==================== -->
+  <section id="profil" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Judul Bagian -->
+      <div class="max-w-3xl mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#d97706] mb-2">Tentang Perusahaan &amp; Kredibilitas</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1e293b] leading-tight">
+          Profil &amp; Legalitas Resmi PT. Sarana Papan Mulia Tambang
+        </h2>
+      </div>
+
+      <!-- Foto Operasional Mesin Crusher -->
+      <div class="relative">
+        <img src="crusher.jpg" alt="Mesin Crusher PT. Sarana Papan Mulia Tambang" class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg mb-6">
+        <div class="inline-flex items-center gap-2 bg-[#1e293b] text-white text-xs font-semibold px-3.5 py-2 rounded-lg mb-8 shadow">
+          <span class="w-2 h-2 rounded-full bg-[#d97706]"></span>
+          Operasional Stone Crusher &amp; Kuari Batu Andesit — Bojonegara, Kabupaten Serang
+        </div>
+      </div>
+
+      <!-- Deskripsi & Kartu Kredibilitas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Kolom Kiri: Deskripsi & Ringkasan Kapasitas -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <h3 class="text-xl font-bold text-[#1e293b] mb-3">Pertambangan, Alat Berat &amp; Konstruksi</h3>
+            <p class="text-[#475569] leading-relaxed mb-4">
+              <strong class="text-[#1e293b]">PT. Sarana Papan Mulia Tambang (PT. SPMT)</strong> adalah perusahaan yang bergerak di bidang <strong class="text-[#1e293b]">Pertambangan Batu Andesit, Layanan Alat Berat, dan Konstruksi Bangunan</strong> dengan pengelolaan kuari/tambang milik sendiri di Bojonegara, Kab. Serang, Banten.
+            </p>
+            <p class="text-[#475569] leading-relaxed">
+              Dengan kendali penuh mulai dari penambangan, pemecahan batu menggunakan <em>crusher</em> modern, hingga armada pengangkutan mandiri, kami menjamin kestabilan pasokan, konsistensi mutu agregat, serta ketepatan volume pengiriman ke proyek Anda.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-100">
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <span class="block text-xs font-semibold text-[#475569] uppercase">Kapasitas Produksi</span>
+                <span class="block text-xl sm:text-2xl font-extrabold text-[#d97706] mt-1">140.000 m³</span>
+                <span class="block text-xs text-[#475569]">per tahun (stabil &amp; kontinu)</span>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <span class="block text-xs font-semibold text-[#475569] uppercase">Dukungan Armada</span>
+                <span class="block text-lg sm:text-xl font-extrabold text-[#1e293b] mt-1">Crusher &amp; Heavy Eq.</span>
+                <span class="block text-xs text-[#475569]">PC 200/75, Loader, Dump Truck</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Kredibilitas Resmi -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-2xl border-2 border-[#1e293b]/15 shadow-md overflow-hidden">
+            <div class="bg-[#1e293b] px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-[#d97706]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="text-white font-bold text-base sm:text-lg">Kartu Kredibilitas &amp; Legalitas Resmi</h3>
+              </div>
+              <span class="text-xs font-bold bg-[#d97706] text-white px-2.5 py-1 rounded">TERVERIFIKASI</span>
+            </div>
+
+            <div class="p-6 sm:p-8 divide-y divide-slate-100 text-sm sm:text-base">
+              <div class="py-3.5 first:pt-0 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-semibold text-[#475569]">Nama Perusahaan</dt>
+                <dd class="sm:col-span-2 font-bold text-[#1e293b]">PT. Sarana Papan Mulia Tambang (PT. SPMT)</dd>
+              </div>
+
+              <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-semibold text-[#475569]">Legalitas Tambang</dt>
+                <dd class="sm:col-span-2 text-[#1e293b]">
+                  <span class="font-bold block">IUP Operasi Produksi No. 570/08/IUP.OP-DPMPTSP/VI/2019</span>
+                  <span class="inline-block mt-1 text-xs font-semibold bg-amber-50 text-[#d97706] border border-amber-200 px-2.5 py-0.5 rounded">
+                    Kode WIUP: 22 3604 5 12 2018 217
+                  </span>
+                </dd>
+              </div>
+
+              <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-semibold text-[#475569]">NIB &amp; Lingkungan</dt>
+                <dd class="sm:col-span-2 font-medium text-[#1e293b]">
+                  NIB <span class="font-bold">8120101860772</span> &amp; Dokumen Lingkungan <span class="font-bold">UKL-UPL/SPPL Resmi</span>
+                </dd>
+              </div>
+
+              <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-semibold text-[#475569]">Lokasi Tambang &amp; Kantor</dt>
+                <dd class="sm:col-span-2">
+                  <a href="https://maps.app.goo.gl/Gg3vv28DUgdZ1ykv6?g_st=ic" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1e293b] hover:text-[#d97706] underline decoration-[#d97706]/60 underline-offset-4 transition-colors block">
+                    Kawasan Papan Tambang, Jl. Lingkar Gunung Santri – Cirangon, Bojonegara, Kab. Serang, Banten 42454
+                  </a>
+                  <a href="https://maps.app.goo.gl/Gg3vv28DUgdZ1ykv6?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-3 bg-[#1e293b] hover:bg-[#d97706] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition-colors shadow-sm">
+                    <svg class="w-4 h-4 text-[#d97706] group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Lihat Peta Lokasi Tambang (Google Maps)
+                  </a>
+                </dd>
+              </div>
+
+          </div>
           </div>
         </div>
 
